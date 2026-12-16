@@ -26,7 +26,7 @@
 - **Use it standalone** with *any* MQTT-based home-automation system, dashboard or script. XTen2MQTT publishes device state and accepts commands over plain, well-structured MQTT topics, so it fits into any broker-centric setup.
 - **Use it with Home Assistant** for a turnkey experience. XTen2MQTT ships full support for Home Assistant's [MQTT Discovery](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery), so your X10 devices appear automatically as native entities &mdash; lights, switches, sensors &mdash; making X10 a **first-class citizen** in the Home Assistant world, right alongside Zigbee, Z-Wave and Wi-Fi devices.
 
-It runs as a lightweight native Linux daemon (systemd), talks directly to your X10 controller over serial/USB, and needs only a reachable MQTT broker.
+It runs as a lightweight native Linux daemon (systemd), talks to your X10 controller over serial, USB **or the network (serial&#8209;over&#8209;IP)**, and needs only a reachable MQTT broker.
 
 ## Table of contents
 
@@ -46,8 +46,9 @@ It runs as a lightweight native Linux daemon (systemd), talks directly to your X
 - **Bidirectional X10 &harr; MQTT bridge** &mdash; reflects X10 activity to MQTT and drives X10 from MQTT.
 - **Native Home Assistant integration** via MQTT Discovery &mdash; devices appear automatically, no YAML required.
 - **Broker-agnostic** &mdash; works with Mosquitto or any MQTT&nbsp;3.1.1/5 broker; usable without Home Assistant at all.
-- **Multiple controller families** supported (see [below](#supported-hardware)).
-- **Rich device model** &mdash; lamps, appliances, dimmers (including preset-dim), two-way modules, keypads and sensors.
+- **Multiple controller families** &mdash; powerline (PLC) *and* RF, including transmit-only and receive-only RF interfaces (see [below](#supported-hardware)).
+- **Local or networked controllers** &mdash; connect over USB/serial, or over the network via serial&#8209;over&#8209;IP (raw TCP/`ser2net`, RFC&nbsp;2217, or an Avocent ESP serial hub).
+- **Rich device model** &mdash; lamps, appliances, dimmers (including preset-dim), two-way modules, remotes/keypads and sensors.
 - **Robust daemon** &mdash; systemd-managed, automatic restart, PID file, structured logging with selectable levels.
 - **Built-in telnet console** for live status and diagnostics.
 - **Distribution packages** (`.deb` / `.rpm`) for all major Linux distributions &mdash; download and install.
@@ -56,12 +57,16 @@ It runs as a lightweight native Linux daemon (systemd), talks directly to your X
 
 **X10 controllers / interfaces**
 
-| Controller | Interface | Notes |
-|------------|-----------|-------|
-| CM11A      | Serial    | Two-way powerline computer interface |
-| CM15A      | USB       | Powerline + RF transceiver |
-| CM17A      | Serial    | "Firecracker" RF transmitter |
-| Lynx10&nbsp;PLC | Serial | Two-way powerline interface |
+| Controller | Connection | Capability | Notes |
+|------------|------------|------------|-------|
+| **CM11A** | Serial | Powerline &mdash; two-way (send &amp; receive) | Classic X10 computer interface |
+| **CM15A** | USB | Powerline **and** RF &mdash; two-way | Also the European **CM15Pro** (same USB IDs) |
+| **CM17A "Firecracker"** | Serial | RF &mdash; **transmit only** | Sends X10 RF via the serial DTR/RTS lines |
+| **Marrick&nbsp;LynX&#8209;10&nbsp;PLC** | Serial | Powerline &mdash; two-way (send &amp; receive) | Reports its transmit power / receiver sensitivity |
+| **MR26A** | Serial | RF &mdash; **receive only** | Hears X10 remotes and motion sensors |
+| **W800RF32 / W800RF32A** | Serial | RF &mdash; **receive only** | Also decodes X10 **security** RF (door/window &amp; motion sensors) |
+
+> **Serial over IP** &mdash; any *serial* controller can be reached over the network instead of a local port: raw TCP to a serial device server (e.g. [`ser2net`](https://github.com/cminyard/ser2net)), **RFC&nbsp;2217**, or an **Avocent (Equinox) ESP** serial hub. USB controllers (CM15A) must be locally attached. See the [configuration reference](docs/configuration.md#creating-a-controller).
 
 **Device types** (via bundled configuration templates)
 
@@ -86,19 +91,24 @@ sudo dpkg -i xten2mqtt_<version>_<arch>_<distro>.deb
 # or: sudo apt install ./xten2mqtt_<version>_<arch>_<distro>.deb
 ```
 
-A detailed, step-by-step **installation guide (PDF)** is included in every package and is also published with each [release](https://github.com/Telium-io/xten2mqtt/releases/latest). See [`docs/installation.md`](docs/installation.md) for the online version.
+A detailed, step-by-step **installation guide is coming soon** &mdash; it will be published with each [release](https://github.com/Telium-io/xten2mqtt/releases/latest) and included in the package. In the meantime, the commands above are all that most setups need.
 
 ## Configuration
 
 XTen2MQTT is configured through `/etc/xten2mqtt/xten2mqtt.conf` (INI-style), with per-device and per-controller files. Fully-commented sample templates are installed under `/etc/xten2mqtt/samples/`.
 
-At minimum you will set:
+Controllers and devices are added as small per-item files &mdash; the easiest way
+is to **copy a ready-made template** from `/etc/xten2mqtt/samples/`, rename it and
+edit a few values. At minimum you will set:
 
-- your **X10 controller** type and serial/USB port;
+- your **X10 controller** type and its serial/USB port (or network host for serial&#8209;over&#8209;IP);
 - your **MQTT broker** host, port and credentials;
-- the **X10 devices** you want to expose.
+- the **X10 devices** (and their entities) you want to expose.
 
-See [`docs/configuration.md`](docs/configuration.md) for a complete reference.
+Don't know a module's type or address? The built-in telnet console can
+**`identify`** a device's type or **`find`** its address for you, and even write
+the device file. See [`docs/configuration.md`](docs/configuration.md) for a
+complete reference, including creating controllers, devices and entities.
 
 ## Running the service
 
@@ -120,7 +130,7 @@ With an MQTT broker configured in Home Assistant, XTen2MQTT's devices are **disc
 
 ## Documentation
 
-- [Installation guide](docs/installation.md)
+- Installation guide &mdash; *coming soon*
 - [Configuration reference](docs/configuration.md)
 - [Changelog](CHANGELOG.md)
 
