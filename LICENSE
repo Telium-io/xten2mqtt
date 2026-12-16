@@ -1,0 +1,56 @@
+XTen2MQTT End-User License Agreement (EULA)
+Copyright (c) 2026 Telium. All rights reserved.
+
+IMPORTANT - READ CAREFULLY. This End-User License Agreement ("Agreement") is a
+legal agreement between you (either an individual or a single entity, "You")
+and Telium ("Telium", "we", "us") for the XTen2MQTT software product, which
+includes the executable software, associated media, and accompanying
+documentation (collectively, the "Software").
+
+By downloading, installing, or using the Software, You agree to be bound by the
+terms of this Agreement. If You do not agree to these terms, do not download,
+install, or use the Software.
+
+1. OWNERSHIP
+   The Software is licensed, not sold. Telium and its licensors retain all
+   right, title, and interest in and to the Software, including all
+   intellectual property rights therein. This repository distributes the
+   Software in binary form together with its documentation; it does not grant
+   any rights to the Software's source code.
+
+2. GRANT OF LICENSE
+   Subject to Your compliance with this Agreement and any applicable license
+   terms or keys issued by Telium, Telium grants You a limited, non-exclusive,
+   non-transferable license to install and use the Software for Your internal
+   purposes.
+
+3. RESTRICTIONS
+   You may not, and may not permit others to: (a) reverse engineer, decompile,
+   or disassemble the Software, except to the extent such activity is expressly
+   permitted by applicable law notwithstanding this limitation; (b) rent,
+   lease, lend, sell, sublicense, or otherwise distribute the Software; (c)
+   remove or alter any proprietary notices; or (d) circumvent any licensing,
+   entitlement, or technical protection measures.
+
+4. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+5. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL TELIUM BE LIABLE
+   FOR ANY SPECIAL, INCIDENTAL, INDIRECT, OR CONSEQUENTIAL DAMAGES WHATSOEVER
+   ARISING OUT OF OR RELATED TO THE USE OF OR INABILITY TO USE THE SOFTWARE.
+
+6. TERMINATION
+   This Agreement is effective until terminated. Your rights under this
+   Agreement terminate automatically without notice if You fail to comply with
+   any of its terms. Upon termination, You must cease all use of the Software
+   and destroy all copies.
+
+7. CONTACT
+   Telium - https://www.telium.io - support@telium.io
+
+---
+NOTE: This EULA is a template provided for convenience and should be reviewed
+by Telium's legal counsel before the repository is made public.

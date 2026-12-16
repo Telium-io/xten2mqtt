@@ -1,0 +1,14 @@
+# Built packages are distributed via GitHub Releases, never committed
+*.deb
+*.rpm
+*.tar.gz
+*.tgz
+*.zip
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.idea/
+.vscode/
