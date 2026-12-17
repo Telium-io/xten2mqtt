@@ -3,7 +3,7 @@
 All notable changes to XTen2MQTT are documented here.  This file is generated
 from the canonical changelog during the release process.
 
-## [1.3.0] - 2026-12-16
+## [1.3.1] - 2026-12-16
 - Creation of Linux distro specific packages as part of release cycle
 
 ## [1.0.1] - 2026-12-16
