@@ -87,11 +87,11 @@ sudo rpm -i xten2mqtt-<version>-<arch>-<distro>.rpm
 **DEB-based** (Debian, Ubuntu, Raspbian):
 
 ```bash
-sudo dpkg -i xten2mqtt_<version>_<arch>_<distro>.deb
-# or: sudo apt install ./xten2mqtt_<version>_<arch>_<distro>.deb
+sudo dpkg -i xten2mqtt-<version>-<arch>-<distro>.deb
+# or: sudo apt install ./xten2mqtt-<version>-<arch>-<distro>.deb
 ```
 
-A detailed, step-by-step **installation guide is coming soon** &mdash; it will be published with each [release](https://github.com/Telium-io/xten2mqtt/releases/latest) and included in the package. In the meantime, the commands above are all that most setups need.
+A detailed, step-by-step **installation guide** (`InstallationGuide.pdf`) is included in every package: it is installed alongside the program in `/usr/local/xten2mqtt/`, and is in the top folder of the `.tar.gz` release. It covers preparing Home Assistant and MQTT, installation, configuration, the telnet console, controllers, devices and entities, and the Home Assistant device pages.
 
 ## Configuration
 
@@ -130,7 +130,7 @@ With an MQTT broker configured in Home Assistant, XTen2MQTT's devices are **disc
 
 ## Documentation
 
-- Installation guide &mdash; *coming soon*
+- Installation guide &mdash; `InstallationGuide.pdf`, included in every package (installed in `/usr/local/xten2mqtt/`)
 - [Configuration reference](docs/configuration.md)
 - [Changelog](CHANGELOG.md)
 
