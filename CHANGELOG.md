@@ -3,6 +3,11 @@
 All notable changes to XTen2MQTT are documented here.  This file is generated
 from the canonical changelog during the release process.
 
+## [1.4.2] - 2026-12-17
+- Add log rotation
+- Manual updates for prerequisite installation
+- Update RPM for epel packages
+
 ## [1.4.0] - 2026-12-16
 - Including first installation guide PDF
 - Fix banner font issues across terminals
