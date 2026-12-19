@@ -9,10 +9,12 @@
 
 ## Set up
 
-1. Open the **Configuration** tab. If you use your own MQTT broker, open **MQTT broker** and enter its host, port,
+1. Open the **Configuration** tab. Its settings are in four sections: click one to open it. If you use your own MQTT broker, open **MQTT broker** and enter its host, port,
    user name and password. Leave the host empty to use the broker Home Assistant provides.
 2. Save, then start the app.
 3. Add your X10 controller, as described next.
+
+![The four sections of the Configuration tab](https://raw.githubusercontent.com/Telium-io/xten2mqtt/main/docs/images/app_configuration.png)
 
 ## Add your X10 controller
 
@@ -131,6 +133,14 @@ To connect, use either of these:
   of your computer. The computer must have a program that opens `telnet://` links; Windows has none until you
   set one up.
 - In a terminal window on your computer, type `telnet <your Home Assistant address> 3015`.
+
+![Open Web UI on the app's Info tab](https://raw.githubusercontent.com/Telium-io/xten2mqtt/main/docs/images/app_info.png)
+
+The page that opens shows the address and port, in case no telnet program starts. **Open Telnet UI** tries again, and
+**Back** returns to the app:
+
+![The Telnet Interface page](https://raw.githubusercontent.com/Telium-io/xten2mqtt/main/docs/images/app_telnet.png)
+
 
 Type `help` for the list of commands.
 
