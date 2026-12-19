@@ -18,16 +18,16 @@
 
 Each X10 controller has a small file in the app's configuration folder (see "Your files" below).
 
-1. Open the **Log** tab. It lists the serial ports of the computer. Copy the name of the one your controller is on.
-2. Open the `samples` folder and copy the sample for your controller, for example `cm11a.controller.conf`.
-3. Put the copy in the folder above `samples`. Its name must end in `.controller.conf`.
-4. Edit it. Under `[connection]`:
-   - on a serial port: keep `type=serial` and set `device` to the name of the port;
+1. Open the `samples` folder and copy the sample for your controller, for example `cm11a.controller.conf`.
+2. Put the copy in the folder above `samples`. Its name must end in `.controller.conf`.
+3. Edit it. Under `[connection]`:
+   - on a serial or USB port: keep `type=serial` and set `device` to the name of the port, for example
+     `/dev/ttyUSB0`. Home Assistant lists the ports under **Settings > System > Hardware > All hardware**;
    - on a serial server: set `type=rawtcp`, set `host` and `port`, and remove the `;` in front of them. Put a `;`
      in front of `device`;
    - the CM15A is found on USB and needs no changes.
-5. Restart the app. The **Log** tab should show `Connected to` followed by your controller.
-6. In Home Assistant, open **Settings > Devices & services > MQTT**. The bridge and the controller are listed.
+4. Restart the app. The **Log** tab should show `Connected to` followed by your controller.
+5. In Home Assistant, open **Settings > Devices & services > MQTT**. The bridge and the controller are listed.
 
 You can have any number of controllers, also several of the same model. Make a file for each, with a different
 `identifier` under `[device]`.
@@ -48,9 +48,8 @@ describes every setting. Where it says `/etc/xten2mqtt`, use the app's configura
 ## Your files
 
 Your files are in a Home Assistant folder of their own. **They are not in `/config`**, which holds Home
-Assistant's own settings. The folder is next to it, inside `app_configs`, and its name ends in `_xten2mqtt`.
-The app's **Log** tab shows the full name at every start. Some Home Assistant apps show `app_configs` under
-its earlier name, `addon_configs`: it is the same folder.
+Assistant's own settings. The folder is next to it: `/app_configs/4184f9ab_xten2mqtt`. Some Home Assistant
+apps show `app_configs` under its earlier name, `addon_configs`: it is the same folder.
 
 | File | What it is |
 | ---- | ---------- |
@@ -77,10 +76,17 @@ This example adds a lamp. Use the same steps to edit any other file.
 1. **Open a terminal window.** Open **Settings > Apps > Install app**, then choose and install **Terminal & SSH**.
    Start it and choose **Open Web UI**: the terminal window opens in your browser. (If you already use another
    SSH or terminal app, use that.)
-2. **Go to the XTen2MQTT folder** and list your files. Type the `*` characters as shown:
+2. **Go to the XTen2MQTT folder** and list your files:
 
    ```
-   cd /a*_configs/*_xten2mqtt
+   cd /app_configs/4184f9ab_xten2mqtt
+   ls
+   ```
+
+   If the terminal answers `No such file or directory`, it uses the folder's earlier name:
+
+   ```
+   cd /addon_configs/4184f9ab_xten2mqtt
    ls
    ```
 3. **Copy a sample** to a new file. The name is yours to choose, but it must end in `.device.conf`. To change an
@@ -111,16 +117,18 @@ If a command answers `Permission denied`, put `sudo` in front of it, for example
 
 ## Telnet interface (management console)
 
-The telnet interface shows the state of the bridge, controllers and devices, and can send X10 commands. Connect
-with `telnet <your Home Assistant address> 3015`.
+The telnet interface helps you set up and troubleshoot your X10 system. With it you can:
+
+- find the address a device is set to (`controller find`);
+- identify what type of device is at an address, and create its file (`controller identify`);
+- find conflicts: addresses used by more than one device, or by a device you do not know (`controller addresses`);
+- watch the X10 messages a controller hears, send X10 commands, and see the state of the bridge, controllers and
+  devices.
+
+Connect with `telnet <your Home Assistant address> 3015`, and type `help` for the list of commands.
 
 It is on when you install the app. **It has no password**, so anyone on your network can use it. To turn it off,
 switch off **Enable telnet** under **Telnet interface** in the Configuration tab, and restart the app.
-
-## MQTT broker
-
-Leave the MQTT broker settings empty to use the broker that Home Assistant provides. To use another broker,
-enter its host, port, user name and password.
 
 ## If something is wrong
 
