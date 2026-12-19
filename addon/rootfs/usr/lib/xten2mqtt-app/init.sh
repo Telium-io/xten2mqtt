@@ -7,21 +7,17 @@ set -e
 
 readonly DEFAULTS=/usr/share/xten2mqtt
 readonly CONF=/config/xten2mqtt.conf
-# First line of that file, when the app has written it
-readonly CONF_HEADING="; ***** WARNING - HOME ASSISTANT *****"
 # The folder's name as the user sees it in Home Assistant: the app's full name there
 FOLDER="app_configs/$(bashio::app.slug)"
 readonly FOLDER
 # shellcheck source-path=SCRIPTDIR
 source "$(dirname "${BASH_SOURCE[0]}")/settings_file.sh"
-source "$(dirname "${BASH_SOURCE[0]}")/old_options.sh"
 
 # Option value, or nothing when the user left it empty
 option() { if bashio::config.has_value "$1"; then bashio::config "$1"; fi; }
 
 # Read the options as they are now, not a copy kept from an earlier start of this container
 bashio::cache.flush_all
-move_old_options
 
 # --- Main settings -----------------------------------------------------------
 umask 077                    # the file holds the MQTT password
@@ -51,7 +47,7 @@ debug_sources="$(option logging.debug_sources | paste -sd '|')"
 
 new="${CONF}.tab"
 {
-    echo "${CONF_HEADING}"
+    echo "; ***** WARNING - HOME ASSISTANT *****"
     echo "; This file is written again at every start of the app.  Do not edit it: change these settings in the"
     echo "; app's Configuration tab.  Controllers and devices are in the other files of this folder."
     cat "${DEFAULTS}/xten2mqtt.conf"
