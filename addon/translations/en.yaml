@@ -41,7 +41,7 @@ configuration:
         name: Enable telnet
         description: It has no password, so turn it off if you do not trust everyone on your network.
       colors:
-        name: Use colours
+        name: Use colors (ANSI)
         description: Turn off if your telnet program shows strange characters.
   logging:
     name: Log
