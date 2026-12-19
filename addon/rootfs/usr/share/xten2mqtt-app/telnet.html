@@ -9,8 +9,9 @@
 <style>
   :root { color-scheme: light dark; }
   body { font: 16px/1.5 Roboto, sans-serif; max-width: 40em; margin: 2em auto; padding: 0 1em; }
-  a.button { display: inline-block; padding: .7em 1.4em; border-radius: 2em; background: #0288d1; color: #fff;
-             text-decoration: none; font-weight: 500; }
+  .button { display: inline-block; padding: .7em 1.4em; border-radius: 2em; background: #0288d1; color: #fff;
+             text-decoration: none; font: inherit; font-weight: 500; border: 0; cursor: pointer; }
+  .button.plain { background: #757575; }
   code { font-size: 1.05em; }
   [hidden] { display: none; }
 </style>
@@ -19,7 +20,7 @@
 <h1>Telnet Interface</h1>
 <div id="on" hidden>
   <p>Your telnet program should open now. If it does not, choose the button:</p>
-  <p><a class="button" id="open">Open telnet</a></p>
+  <p><a class="button" id="open">Open Telnet UI</a></p>
   <p>If nothing happens, your computer has no program that opens telnet links. Start your telnet program
      yourself and connect to:</p>
   <p>Address: <code id="host"></code><br>Port: <code>3015</code></p>
@@ -29,7 +30,10 @@
   <p>The telnet interface is turned off. To use it, switch on <b>Enable telnet</b> under <b>Telnet interface</b>
      in the app's <b>Configuration</b> tab, save, and restart the app.</p>
 </div>
+<p><button class="button plain" id="back">Back</button></p>
 <script>
+  // Back to the page the user came from: this page is inside Home Assistant's own
+  document.getElementById("back").addEventListener("click", () => window.parent.history.back());
   const on = document.body.dataset.state === "on";
   document.getElementById(on ? "on" : "off").hidden = false;
   if (on) {
@@ -38,7 +42,9 @@
     document.getElementById("host").textContent = host;
     document.getElementById("command").textContent = "telnet " + host + " 3015";
     document.getElementById("open").href = link;
-    location.href = link;
+    // Only after the page has loaded: Home Assistant shows its waiting symbol until then, and leaving for
+    // the link earlier would stop the loading, so that the symbol stays forever
+    window.addEventListener("load", () => setTimeout(() => { location.href = link; }, 300));
   }
 </script>
 </body>
