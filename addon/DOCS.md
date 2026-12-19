@@ -54,10 +54,41 @@ its earlier name, `addon_configs`: it is the same folder.
 - **File editor** app: it shows only Home Assistant's own configuration folder at first. In its
   **Configuration** tab, turn off `enforce_basepath`, save and restart it. Then go up to the top folder and
   open `app_configs`.
-- **Terminal** (an SSH or terminal app): `ls -d /a*_configs/*_xten2mqtt` shows the folder. Edit a file with
-  `nano` and its full path; if permission is denied, put `sudo` in front.
+- **Terminal & SSH** app: a terminal window in your browser, with the nano text editor. See the steps below.
 
 Restart XTen2MQTT after every change: it reads its files only when it starts.
+
+### Edit your files in a terminal
+
+This example adds a lamp. Use the same steps to edit any other file.
+
+1. **Open a terminal window.** Open **Settings > Apps > Install app**, then choose and install **Terminal & SSH**.
+   Start it and choose **Open Web UI**: the terminal window opens in your browser. (If you already use another
+   SSH or terminal app, use that.)
+2. **Go to the XTen2MQTT folder** and list your files. Type the `*` characters as shown:
+
+   ```
+   cd /a*_configs/*_xten2mqtt
+   ls
+   ```
+3. **Copy a sample** to a new file. The name is yours to choose, but it must end in `.device.conf`. To change an
+   existing file, skip this step:
+
+   ```
+   ls samples
+   cp samples/lamp.device.conf kitchen_lamp.device.conf
+   ```
+4. **Edit the file** with the nano text editor:
+
+   ```
+   nano kitchen_lamp.device.conf
+   ```
+
+   Move with the arrow keys and type your changes; the comments in the file explain each setting. To save, press
+   Ctrl+O, then Enter. To leave the editor, press Ctrl+X.
+5. **Restart XTen2MQTT:** open **Settings > Apps > XTen2MQTT** and choose **Restart**. Then check the **Log** tab.
+
+If a command answers `Permission denied`, put `sudo` in front of it, for example `sudo nano xten2mqtt.conf`.
 
 ### Updates, backups and removal
 
