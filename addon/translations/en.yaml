@@ -26,7 +26,7 @@ configuration:
         description: Usually rawtcp. The CM17A needs rfc2217, or avocentesp for an Avocent ESP serial server.
       name:
         name: Name
-        description: Optional, but recommended when you have several controllers of the same model. Small letters, digits and _ only. It is also the name of the controller's file.
+        description: Optional, but recommended when you have several controllers of the same model. Letters, digits, _ and - only. It is also the name of the controller's file.
       display_name:
         name: Name shown in Home Assistant
         description: For example X10 Controller Basement. Leave empty for the model's usual name.

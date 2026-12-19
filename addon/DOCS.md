@@ -22,15 +22,14 @@
 Each controller in the list has its own file, made by the app. At every start the app updates the connection
 settings in it from the Configuration tab and keeps your other changes. If you take a controller off the list,
 its file is kept with `.removed` at the end of its name, and is used again if you add the controller back.
-Controller files that you make yourself also work, and the app does not change them.
+Controller files that you make yourself, or copy from another computer, are added to the list at the next start.
+Only a controller on a serial port that is not there now stays off the list; its file is still used.
 
 All settings of a controller are in the list. Only the model and the connection are required: a setting you leave
 empty keeps its usual value. You can also change the transmit power, the receiver sensitivity and whether the
 controller is enabled on the controller's page in Home Assistant. The change you made last is used.
 
-**If you used version 1.4.6:** the update keeps your settings, and your controller files keep working although the
-list is empty. You can add such a controller to the list: its **name** is its file's name without
-`.controller.conf`.
+**If you used version 1.4.6:** the update keeps your settings and adds your controllers to the list.
 
 ## Add your X10 devices
 

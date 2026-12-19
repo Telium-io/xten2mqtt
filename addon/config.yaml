@@ -43,7 +43,7 @@ schema:
       server_host: str?
       server_port: port?
       server_type: list(rawtcp|rfc2217|avocentesp)?
-      name: match(^[a-z0-9_]{1,40}$)?
+      name: match(^[A-Za-z0-9_-]{1,40}$)?
       display_name: str?
       area: str?
       enabled: list(yes|no)?
