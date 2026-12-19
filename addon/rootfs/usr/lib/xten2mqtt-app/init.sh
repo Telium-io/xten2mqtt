@@ -10,8 +10,8 @@ readonly DEFAULTS=/usr/share/xten2mqtt
 readonly CONF=/config/xten2mqtt.conf
 # Put above every key that the Configuration tab sets in that file
 readonly TAB_WARNING="; WARNING - HOME ASSISTANT: set by the app's Configuration tab.  A change made here is replaced at the next start."
-# The folder's name as the user sees it in Home Assistant: the app's host name, with _ for -
-FOLDER="app_configs/$(hostname | tr '-' '_')"
+# The folder's name as the user sees it in Home Assistant: the app's full name there
+FOLDER="app_configs/$(bashio::app.slug)"
 readonly FOLDER
 
 # Value in quotes, with \ and " escaped, as XTen2MQTT's settings files require
@@ -280,7 +280,7 @@ set_from_tab mqtt useTls "${tls}"
 set_from_tab mqtt clientId "$(bashio::config mqtt.client_id)"
 set_from_tab mqtt baseTopic "$(quoted "$(bashio::config mqtt.base_topic)")"
 set_from_tab mqtt haDiscoveryPrefix "$(quoted "$(bashio::config mqtt.discovery_prefix)")"
-# The telnet interface is turned off by letting it listen only inside the container
+# The telnet interface is turned off by letting it listen only on this computer, not on the network
 if bashio::config.true telnet; then
     set_from_tab telnetServer address Any
 else

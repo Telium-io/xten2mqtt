@@ -82,5 +82,3 @@ configuration:
       discovery_prefix:
         name: Discovery prefix
         description: Must match the prefix in Home Assistant's MQTT integration.
-network:
-  3015/tcp: Telnet interface to XTen2MQTT. Turn it on or off with the Telnet interface switch in the options above.

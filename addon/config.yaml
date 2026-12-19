@@ -20,9 +20,9 @@ usb: true
 map:
   - type: app_config
     read_only: false
-# Telnet interface.  Home Assistant can show a port only as a number: the switch is the option "telnet"
-ports:
-  3015/tcp: 3015
+# Use the computer's network directly, so that the telnet interface (port 3015) needs no entry under "ports":
+# Home Assistant would show that as a Network card.  The option "telnet" turns the interface on and off.
+host_network: true
 options:
   log_level: information
   telnet: true
