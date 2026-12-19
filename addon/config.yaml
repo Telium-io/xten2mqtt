@@ -9,7 +9,6 @@ arch:
   - aarch64
 startup: services
 boot: auto
-stage: experimental
 init: false
 # A clean stop can take up to 30 seconds (the program closes its ports and MQTT connection in stages)
 timeout: 40

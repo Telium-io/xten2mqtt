@@ -54,7 +54,7 @@ It runs as a lightweight native Linux daemon (systemd), talks to your X10 contro
 - **Robust daemon** &mdash; systemd-managed, automatic restart, PID file, structured logging with selectable levels.
 - **Built-in telnet console** for live status and diagnostics.
 - **Distribution packages** (`.deb` / `.rpm`) for all major Linux distributions &mdash; download and install.
-- **Home Assistant app** (experimental) &mdash; runs inside Home Assistant OS, with no separate Linux computer.
+- **Home Assistant app** &mdash; runs inside Home Assistant OS, with no separate Linux computer.
 
 ## Supported hardware
 
@@ -80,7 +80,7 @@ Appliance modules (one- and two-way), lamp/dimmer modules, preset-dimmers, gener
 > **Linux packages live on the [Releases page](https://github.com/Telium-io/xten2mqtt/releases/latest).**
 > Download the package for your distribution and install it with your package manager.
 >
-> **On Home Assistant OS**, see [Install as a Home Assistant app](#install-as-a-home-assistant-app-experimental) instead.
+> **On Home Assistant OS**, see [Install as a Home Assistant app](#install-as-a-home-assistant-app) instead.
 
 XTen2MQTT is built with the version of Qt each distribution provides, Qt 5 or Qt 6. Packages
 are built for these distributions (64-bit Intel and AMD, `x86_64`, except where the table says ARM):
@@ -155,7 +155,7 @@ The daemon runs from `/usr/local/xten2mqtt/` and writes its PID to `/run/xten2mq
 
 With an MQTT broker configured in Home Assistant, XTen2MQTT's devices are **discovered automatically** &mdash; no manual entity configuration. Lamps and dimmers appear as lights, appliance modules as switches, and two-way modules report state back to Home Assistant. A "Restart Bridge" button is exposed so you can restart the gateway from the HA UI.
 
-### Install as a Home Assistant app (experimental)
+### Install as a Home Assistant app
 
 On Home Assistant OS, XTen2MQTT can run inside Home Assistant itself, with no separate Linux computer. It works on
 64-bit Intel and AMD systems, Raspberry Pi 3 and later (64-bit), Home Assistant Green and Home Assistant Yellow.

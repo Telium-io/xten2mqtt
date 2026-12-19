@@ -5,7 +5,7 @@ Home Assistant as devices, through an X10 controller on a serial port, USB or th
 
 Works with the CM11A, CM15A, CM17A, Marrick LynX-10 PLC, MR26A and W800RF32.
 
-**This app is experimental.** It works on 64-bit Intel and AMD systems, Raspberry Pi 3 and later (64-bit),
+It works on 64-bit Intel and AMD systems, Raspberry Pi 3 and later (64-bit),
 Home Assistant Green and Home Assistant Yellow.
 
 By installing the app you accept the

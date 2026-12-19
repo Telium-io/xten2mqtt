@@ -90,7 +90,7 @@ journalctl -u xten2mqtt -f
 
 ## Install as a Home Assistant app
 
-The app is experimental. It works on 64-bit Intel and AMD systems, Raspberry Pi 3 and later (64-bit), Home
+The app works on 64-bit Intel and AMD systems, Raspberry Pi 3 and later (64-bit), Home
 Assistant Green and Home Assistant Yellow.
 
 1. If XTen2MQTT already runs on another computer with the same MQTT broker, stop it.
