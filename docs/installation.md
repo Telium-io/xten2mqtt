@@ -28,8 +28,7 @@ XTen2MQTT is built with the version of Qt each distribution provides:
 | `-d11.deb`, `-d12.deb`, `-d13.deb` | Debian 11, 12 and 13 | Qt 5 | none |
 | `-ub22.deb`, `-ub24.deb`, `-ub26.deb` | Ubuntu 22.04, 24.04 and 26.04 | Qt 5 | none |
 
-The Qt 5 builds have Qt MQTT built in. On version 9 and 10 of AlmaLinux, Rocky Linux and Red Hat
-Enterprise Linux, enable **EPEL** first (`sudo dnf install epel-release` on Alma and Rocky; see the
+On version 9 and 10 of AlmaLinux, Rocky Linux and Red Hat Enterprise Linux, enable **EPEL** first (`sudo dnf install epel-release` on Alma and Rocky; see the
 [README](../README.md#download--install) for Red Hat), or the install stops with
 "nothing provides libQt6Mqtt.so.6".
 
