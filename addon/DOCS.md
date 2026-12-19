@@ -10,15 +10,23 @@
 ## Set up
 
 1. Open the **Configuration** tab.
-2. Choose your **X10 controller**.
-3. Choose its **serial port**. For a controller on a serial server, enter the server's **host** and **port**
-   instead. The CM15A needs neither: it is found on USB.
+2. Under **X10 controllers**, choose **Add** and select the model of your controller. Then choose its **serial
+   port**. For a controller on a serial server, enter the server's **address** and **port** instead. The CM15A
+   needs neither: it is found on USB.
+3. Repeat this for each controller. You can have any number, also several of the same model: give those a
+   **name** each, so that they cannot be mixed up when you remove one.
 4. Save, then start the app.
 5. Open the **Log** tab. You should see `Connected to` followed by your controller.
 6. In Home Assistant, open **Settings > Devices & services > MQTT**. The bridge and the controller are listed.
 
-The app uses these choices to make the first controller file, and does not change the file afterwards. To
-change the controller later, edit that file (see below), or delete it and restart the app.
+Each controller in the list has its own file, made by the app. At every start the app updates the connection
+settings in it from the Configuration tab and keeps your other changes. If you take a controller off the list,
+its file is kept with `.removed` at the end of its name, and is used again if you add the controller back.
+Controller files that you make yourself also work, and the app does not change them.
+
+**If you used version 1.4.6:** the update keeps your settings, and your controller files keep working although the
+list is empty. You can add such a controller to the list: its **name** is its file's name without
+`.controller.conf`.
 
 ## Add your X10 devices
 
@@ -42,7 +50,7 @@ its earlier name, `addon_configs`: it is the same folder.
 
 | File | What it is |
 | ---- | ---------- |
-| `*.controller.conf` | Your X10 controllers. The app makes the first one from the Configuration tab. |
+| `*.controller.conf` | Your X10 controllers. The app makes a file for each controller in the Configuration tab. |
 | `*.device.conf` | Your X10 devices. |
 | `samples/` | Samples to copy. Written again at every start, so do not edit them here. |
 | `xten2mqtt.conf` | Main settings. You can edit it, except the settings marked `WARNING - HOME ASSISTANT`: those are set at every start from the Configuration tab. It contains your MQTT password. |
@@ -107,7 +115,7 @@ console colours, are in `xten2mqtt.conf`: edit them there and restart the app. L
 ## Management console
 
 XTen2MQTT has a telnet console that can show status and identify or find X10 devices. **It has no password**,
-so its port is closed by default. To open it, enter `3015` in the **Network** section of the Configuration
+so its port, 3015, is closed by default. To open it, enter `3015` in the **Network** section of the Configuration
 tab and restart the app. Then run `telnet <your Home Assistant address> 3015`. Open it only on a network you
 trust.
 

@@ -2,44 +2,55 @@ configuration:
   log_level:
     name: Log level
     description: How much detail the Log tab shows.
-  controller_type:
-    name: X10 controller
-    description: Your X10 controller. Used only to make the first controller file; see the Documentation tab.
-  controller_serial_port:
-    name: Serial port
-    description: The port your controller is connected to. Not used for the CM15A, or when a host is entered below.
-  controller_network_type:
-    name: Serial server type
-    description: For a controller on a serial server. Use rawtcp unless your server uses RFC 2217. The CM17A always uses rfc2217.
-  controller_host:
-    name: Serial server host
-    description: Address of the serial server, if the controller is not connected to this computer.
-  controller_port:
-    name: Serial server port
-    description: TCP port of the serial server, for example 4001.
-  mqtt_host:
-    name: MQTT broker host
-    description: Leave empty to use the broker Home Assistant provides.
-  mqtt_port:
-    name: MQTT broker port
-    description: Used only when a broker host is entered. Usually 1883, or 8883 with TLS.
-  mqtt_username:
-    name: MQTT user name
-    description: Used only when a broker host is entered.
-  mqtt_password:
-    name: MQTT password
-    description: Used only when a broker host is entered.
-  mqtt_tls:
-    name: Use TLS
-    description: Encrypt the connection. Used only when a broker host is entered.
-  mqtt_client_id:
-    name: MQTT client ID
-    description: Must be different from every other client of the broker.
-  mqtt_base_topic:
-    name: MQTT base topic
-    description: Start of the topics XTen2MQTT uses.
-  mqtt_discovery_prefix:
-    name: Discovery prefix
-    description: Must match the prefix in Home Assistant's MQTT integration.
+  controllers:
+    name: X10 controllers
+    description: Add each X10 controller you have, also several of the same model. Other settings of a controller are in its file; see the Documentation tab.
+    fields:
+      type:
+        name: Controller
+        description: The model of your X10 controller.
+      serial_port:
+        name: Serial port
+        description: The port the controller is connected to on this computer. Leave empty for a CM15A or a serial server.
+      server_host:
+        name: Serial server address
+        description: Only for a controller on a serial server on your network (serial over Ethernet or Wi-Fi).
+      server_port:
+        name: Serial server port
+        description: TCP port of the serial server, for example 4001.
+      server_type:
+        name: Serial server protocol
+        description: rawtcp, unless your server uses RFC 2217. The CM17A always uses rfc2217.
+      name:
+        name: Name
+        description: Optional, but recommended when you have several controllers of the same model. Small letters, digits and _ only.
+  mqtt:
+    name: MQTT broker
+    description: Leave the host empty to use the broker Home Assistant provides.
+    fields:
+      host:
+        name: Host
+        description: Address of your own broker. Leave empty to use the broker Home Assistant provides.
+      port:
+        name: Port
+        description: Used only when a host is entered. Usually 1883, or 8883 with TLS.
+      username:
+        name: User name
+        description: Used only when a host is entered.
+      password:
+        name: Password
+        description: Used only when a host is entered.
+      tls:
+        name: Use TLS
+        description: Encrypt the connection. Used only when a host is entered.
+      client_id:
+        name: Client ID
+        description: Must be different from every other client of the broker.
+      base_topic:
+        name: Base topic
+        description: Start of the topics XTen2MQTT uses.
+      discovery_prefix:
+        name: Discovery prefix
+        description: Must match the prefix in Home Assistant's MQTT integration.
 network:
-  3015/tcp: Management console (telnet, no password)
+  3015/tcp: Telnet interface to XTen2MQTT (port 3015, no password). Enter 3015 to open it; leave empty to keep it closed.

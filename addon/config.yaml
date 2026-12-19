@@ -25,24 +25,29 @@ ports:
   3015/tcp: null
 options:
   log_level: information
-  controller_type: none
-  controller_network_type: rawtcp
-  mqtt_tls: false
-  mqtt_client_id: xten2mqtt_app
-  mqtt_base_topic: xten2mqtt
-  mqtt_discovery_prefix: homeassistant
+  controllers: []
+  mqtt:
+    tls: false
+    client_id: xten2mqtt_app
+    base_topic: xten2mqtt
+    discovery_prefix: homeassistant
 schema:
   log_level: list(error|warning|information|debug|all)
-  controller_type: list(none|cm11a|cm15a|cm17a|lynx10plc|mr26a|w800rf32)
-  controller_serial_port: device(subsystem=tty)?
-  controller_network_type: list(rawtcp|rfc2217)
-  controller_host: str?
-  controller_port: port?
-  mqtt_host: str?
-  mqtt_port: port?
-  mqtt_username: str?
-  mqtt_password: password?
-  mqtt_tls: bool
-  mqtt_client_id: match(^[A-Za-z0-9_-]{1,64}$)
-  mqtt_base_topic: match(^[^+# ]+$)
-  mqtt_discovery_prefix: match(^[^+# ]+$)
+  # Any number of controllers.  Home Assistant shows the optional fields of a list or section, but hides
+  # those at the top level until the user asks for them
+  controllers:
+    - type: list(cm11a|cm15a|cm17a|lynx10plc|mr26a|w800rf32)
+      serial_port: device(subsystem=tty)?
+      server_host: str?
+      server_port: port?
+      server_type: list(rawtcp|rfc2217)?
+      name: match(^[a-z0-9_]{1,40}$)?
+  mqtt:
+    host: str?
+    port: port?
+    username: str?
+    password: password?
+    tls: bool
+    client_id: match(^[A-Za-z0-9_-]{1,64}$)
+    base_topic: match(^[^+# ]+$)
+    discovery_prefix: match(^[^+# ]+$)
