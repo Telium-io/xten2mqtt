@@ -24,6 +24,10 @@ settings in it from the Configuration tab and keeps your other changes. If you t
 its file is kept with `.removed` at the end of its name, and is used again if you add the controller back.
 Controller files that you make yourself also work, and the app does not change them.
 
+All settings of a controller are in the list. Only the model and the connection are required: a setting you leave
+empty keeps its usual value. You can also change the transmit power, the receiver sensitivity and whether the
+controller is enabled on the controller's page in Home Assistant. The change you made last is used.
+
 **If you used version 1.4.6:** the update keeps your settings, and your controller files keep working although the
 list is empty. You can add such a controller to the list: its **name** is its file's name without
 `.controller.conf`.
@@ -112,12 +116,13 @@ The Configuration tab has the settings most people need. The others, such as loc
 console colours, are in `xten2mqtt.conf`: edit them there and restart the app. Leave `address` and `port` in
 `[telnetServer]` as they are, or the console cannot be reached.
 
-## Management console
+## Telnet interface (management console)
 
-XTen2MQTT has a telnet console that can show status and identify or find X10 devices. **It has no password**,
-so its port, 3015, is closed by default. To open it, enter `3015` in the **Network** section of the Configuration
-tab and restart the app. Then run `telnet <your Home Assistant address> 3015`. Open it only on a network you
-trust.
+The telnet interface shows the state of the bridge, controllers and devices, and can send X10 commands. Connect
+with `telnet <your Home Assistant address> 3015`.
+
+It is on when you install the app. **It has no password**, so anyone on your network can use it. To turn it off,
+switch off **Telnet interface** in the Configuration tab and restart the app.
 
 ## MQTT broker
 

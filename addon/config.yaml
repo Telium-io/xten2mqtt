@@ -20,11 +20,12 @@ usb: true
 map:
   - type: app_config
     read_only: false
-# The management console has no password, so its port is closed until the user opens it
+# Telnet interface.  Home Assistant can show a port only as a number: the switch is the option "telnet"
 ports:
-  3015/tcp: null
+  3015/tcp: 3015
 options:
   log_level: information
+  telnet: true
   controllers: []
   mqtt:
     tls: false
@@ -33,6 +34,7 @@ options:
     discovery_prefix: homeassistant
 schema:
   log_level: list(error|warning|information|debug|all)
+  telnet: bool
   # Any number of controllers.  Home Assistant shows the optional fields of a list or section, but hides
   # those at the top level until the user asks for them
   controllers:
@@ -40,8 +42,17 @@ schema:
       serial_port: device(subsystem=tty)?
       server_host: str?
       server_port: port?
-      server_type: list(rawtcp|rfc2217)?
+      server_type: list(rawtcp|rfc2217|avocentesp)?
       name: match(^[a-z0-9_]{1,40}$)?
+      display_name: str?
+      area: str?
+      enabled: list(yes|no)?
+      reconnect_interval: int(10,3600)?
+      transmit_power: int(0,100)?
+      receiver_sensitivity: int(0,100)?
+      esp_port: int(1,16)?
+      esp_admin_port: port?
+      esp_password: password?
   mqtt:
     host: str?
     port: port?

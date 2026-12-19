@@ -2,9 +2,12 @@ configuration:
   log_level:
     name: Log level
     description: How much detail the Log tab shows.
+  telnet:
+    name: Telnet interface
+    description: Management console of XTen2MQTT, on port 3015. It has no password, so turn it off if you do not trust everyone on your network.
   controllers:
     name: X10 controllers
-    description: Add each X10 controller you have, also several of the same model. Other settings of a controller are in its file; see the Documentation tab.
+    description: Add each X10 controller you have, also several of the same model.
     fields:
       type:
         name: Controller
@@ -20,10 +23,37 @@ configuration:
         description: TCP port of the serial server, for example 4001.
       server_type:
         name: Serial server protocol
-        description: rawtcp, unless your server uses RFC 2217. The CM17A always uses rfc2217.
+        description: Usually rawtcp. The CM17A needs rfc2217, or avocentesp for an Avocent ESP serial server.
       name:
         name: Name
-        description: Optional, but recommended when you have several controllers of the same model. Small letters, digits and _ only.
+        description: Optional, but recommended when you have several controllers of the same model. Small letters, digits and _ only. It is also the name of the controller's file.
+      display_name:
+        name: Name shown in Home Assistant
+        description: For example X10 Controller Basement. Leave empty for the model's usual name.
+      area:
+        name: Suggested area
+        description: Room Home Assistant suggests for the controller, for example Utility Room.
+      enabled:
+        name: Enabled
+        description: Whether XTen2MQTT uses the controller (usually yes). The controller's page in Home Assistant also has this switch.
+      reconnect_interval:
+        name: Reconnect interval
+        description: Seconds to wait before connecting again when the connection is lost, 10 to 3600. Usually 10.
+      transmit_power:
+        name: Transmit power (LynX-10 only)
+        description: Strength of the X10 signal in percent. Usually 50. The controller's page in Home Assistant also has this slider.
+      receiver_sensitivity:
+        name: Receiver sensitivity (LynX-10 only)
+        description: How weak a signal the controller accepts, in percent. Usually 50. The controller's page in Home Assistant also has this slider.
+      esp_port:
+        name: Avocent ESP port number (CM17A only)
+        description: Which serial port of the Avocent ESP the controller is connected to, 1 to 16. Required with avocentesp.
+      esp_admin_port:
+        name: Avocent ESP management port (CM17A only)
+        description: TCP port of the Avocent ESP's management service. Usually 4100.
+      esp_password:
+        name: Avocent ESP password (CM17A only)
+        description: Administration password of the Avocent ESP. Leave empty if it has none.
   mqtt:
     name: MQTT broker
     description: Leave the host empty to use the broker Home Assistant provides.
@@ -53,4 +83,4 @@ configuration:
         name: Discovery prefix
         description: Must match the prefix in Home Assistant's MQTT integration.
 network:
-  3015/tcp: Telnet interface to XTen2MQTT (port 3015, no password). Enter 3015 to open it; leave empty to keep it closed.
+  3015/tcp: Telnet interface to XTen2MQTT. Turn it on or off with the Telnet interface switch in the options above.

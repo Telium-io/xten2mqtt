@@ -61,30 +61,77 @@ set_from_tab() {   # section key value
     set_key "${CONF}" "$1" "$2" "$3" "${TAB_WARNING}"
 }
 
-# Comment out a key in a section, with the Configuration tab's warning above it.  (XTen2MQTT refuses a
+# Comment out a key in a section, with an optional comment line kept directly above it.  (XTen2MQTT refuses a
 # controller file with a key its connection type does not use.)
-unset_key() {   # file section key
+unset_key() {   # file section key [comment]
     local new="$1.unset"
-    SECTION="$2" KEY="$3" NOTE="${TAB_WARNING}" awk '
-        BEGIN { section = tolower("[" ENVIRON["SECTION"] "]"); key = tolower(ENVIRON["KEY"]) }
+    SECTION="$2" KEY="$3" NOTE="${4:-}" awk '
+        BEGIN { section = tolower("[" ENVIRON["SECTION"] "]"); key = tolower(ENVIRON["KEY"]); note = ENVIRON["NOTE"] }
         {
             text = tolower($0); gsub(/^[[:space:]]+|\r$/, "", text)
             if (text ~ /^\[/) inside = (index(text, section) == 1)
             if (inside && text ~ ("^" key "[[:space:]]*=")) { held = 0; print "; " $0; next }
-            if (held) print ENVIRON["NOTE"]
-            held = (index($0, ENVIRON["NOTE"]) == 1)
+            if (held) print note
+            held = (note != "" && index($0, note) == 1)
             if (!held) print
         }
-        END { if (held) print ENVIRON["NOTE"] }' "$1" > "${new}"
+        END { if (held) print note }' "$1" > "${new}"
     cat "${new}" > "$1"
     rm -f "${new}"
 }
 
+# Optional settings of a controller are applied when they change in the Configuration tab, not at every
+# start: some can also be changed from the controller's page in Home Assistant, and XTen2MQTT saves that
+# in the controller's file.  The values applied last are kept here, as {"name": {"key": "value"}}.
+readonly APPLIED=/data/controllers.json
+
+# Read or change the values applied last: applied <jq filter> [jq arguments]
+applied() {
+    local filter="$1"
+    shift
+    if [[ ! -s "${APPLIED}" ]]; then echo '{}' > "${APPLIED}"; fi
+    jq -r "$@" "${filter}" "${APPLIED}"
+}
+save_applied() {
+    (umask 077; applied "$@" > "${APPLIED}.new")
+    mv "${APPLIED}.new" "${APPLIED}"
+}
+
+# Apply one optional setting to a controller's file.  Emptied in the tab: back to the sample's value.
+apply_optional() {   # file sample name section key value
+    local file="$1" sample="$2" name="$3" section="$4" key="$5" value="$6" before default
+    if ! grep -qE "^(; )?${key}=" "${sample}"; then
+        if [[ -n "${value}" ]]; then
+            bashio::log.warning "Controller ${name}: ${key} in the Configuration tab is not used by this model."
+        fi
+        return 0
+    fi
+    # shellcheck disable=SC2016  # $n and $k are jq variables
+    before="$(applied '.[$n][$k] // ""' --arg n "${name}" --arg k "${key}")"
+    if [[ "${value}" == "${before}" ]]; then return 0; fi
+    default="$(sed -n "s/^${key}=//p" "${sample}")"
+    if [[ -n "${value:-${default}}" ]]; then
+        set_key "${file}" "${section}" "${key}" "${value:-${default}}"
+    else
+        unset_key "${file}" "${section}" "${key}"
+    fi
+    # shellcheck disable=SC2016
+    save_applied '.[$n][$k] = $v' --arg n "${name}" --arg k "${key}" --arg v "${value}"
+}
+
+# Value in quotes, or nothing when it is empty
+quoted_option() { if [[ -n "$1" ]]; then quoted "$1"; fi; }
+
 # Make or update the file of a controller in the Configuration tab
 # (label: the name the user entered, or nothing)
-write_controller() {   # type name label serial_port server_host server_port server_type usb_index
-    local type="$1" name="$2" label="$3" serial="$4" host="$5" port="$6" protocol="${7:-rawtcp}" usb_index="$8"
-    local key driver identifier number=1
+write_controller() {   # index type name label usb_index
+    local tab="controllers[$1]" type="$2" name="$3" label="$4" usb_index="$5"
+    local key driver identifier enabled number=1 serial host port protocol
+    serial="$(option "${tab}.serial_port")"
+    host="$(option "${tab}.server_host")"
+    port="$(option "${tab}.server_port")"
+    protocol="$(option "${tab}.server_type")"
+    protocol="${protocol:-rawtcp}"
     local sample="${DEFAULTS}/samples/${type}.controller.conf"
     local file="/config/${name}.controller.conf"
     local new="${file}.new"
@@ -124,6 +171,8 @@ write_controller() {   # type name label serial_port server_host server_port ser
         elif ((number > 1)); then
             set_key "${new}" device name "$(quoted "X10 ${type^^} Controller ${number}")"
         fi
+        # shellcheck disable=SC2016
+        save_applied 'del(.[$n])' --arg n "${name}"
         bashio::log.info "Created ${file##*/} in the app's configuration folder."
     fi
     if [[ "${type}" == "cm15a" ]]; then
@@ -131,15 +180,34 @@ write_controller() {   # type name label serial_port server_host server_port ser
         set_key "${new}" connection usbIndex "${usb_index}" "${TAB_WARNING}"
     elif [[ -n "${host}" ]]; then
         # The CM17A is operated through the serial control lines, which rawtcp cannot carry
-        [[ "${type}" == "cm17a" ]] && protocol=rfc2217
-        unset_key "${new}" connection device
+        if [[ "${type}" == "cm17a" && "${protocol}" == "rawtcp" ]]; then protocol=rfc2217; fi
+        unset_key "${new}" connection device "${TAB_WARNING}"
         set_key "${new}" connection type "${protocol}" "${TAB_WARNING}"
         set_key "${new}" connection host "$(quoted "${host}")" "${TAB_WARNING}"
         set_key "${new}" connection port "${port}" "${TAB_WARNING}"
     else
-        for key in host port; do unset_key "${new}" connection "${key}"; done
+        for key in host port; do unset_key "${new}" connection "${key}" "${TAB_WARNING}"; done
         set_key "${new}" connection type serial "${TAB_WARNING}"
         set_key "${new}" connection device "${serial}" "${TAB_WARNING}"
+    fi
+    apply_optional "${new}" "${sample}" "${name}" device name "$(quoted_option "$(option "${tab}.display_name")")"
+    apply_optional "${new}" "${sample}" "${name}" device suggestedArea "$(quoted_option "$(option "${tab}.area")")"
+    enabled="$(option "${tab}.enabled")"
+    case "${enabled}" in yes) enabled=true ;; no) enabled=false ;; esac
+    apply_optional "${new}" "${sample}" "${name}" device enabled "${enabled}"
+    apply_optional "${new}" "${sample}" "${name}" device reconnectInterval "$(option "${tab}.reconnect_interval")"
+    apply_optional "${new}" "${sample}" "${name}" device transmitPower "$(option "${tab}.transmit_power")"
+    apply_optional "${new}" "${sample}" "${name}" device receiverSensitivity "$(option "${tab}.receiver_sensitivity")"
+    # Only for an Avocent ESP: XTen2MQTT refuses them with other connections
+    if [[ -n "${host}" && "${protocol}" == "avocentesp" ]]; then
+        apply_optional "${new}" "${sample}" "${name}" connection espPort "$(option "${tab}.esp_port")"
+        apply_optional "${new}" "${sample}" "${name}" connection espAdminPort "$(option "${tab}.esp_admin_port")"
+        apply_optional "${new}" "${sample}" "${name}" connection espPassword "$(quoted_option "$(option "${tab}.esp_password")")"
+        chmod 600 "${new}"      # it can hold the ESP's password
+    else
+        for key in espPort espAdminPort espPassword; do
+            apply_optional "${new}" "${sample}" "${name}" connection "${key}" ""
+        done
     fi
     if cmp -s "${new}" "${file}"; then rm -f "${new}"; else mv "${new}" "${file}"; fi
 }
@@ -153,7 +221,7 @@ move_old_options() {
     local old new
     old="$(bashio::app.options self)" || return 0
     if ! jq -e 'any(keys[]; startswith("mqtt_"))' <<< "${old}" > /dev/null; then return 0; fi
-    new="$(jq -c '{log_level, controllers: (.controllers // []),
+    new="$(jq -c '{log_level, telnet: (.telnet // true), controllers: (.controllers // []),
         mqtt: ((.mqtt // {}) + (with_entries(select((.key | startswith("mqtt_")) and .value != null)
                                              | .key |= ltrimstr("mqtt_"))))}' <<< "${old}")"
     if bashio::app.options self "${new}"; then
@@ -212,6 +280,13 @@ set_from_tab mqtt useTls "${tls}"
 set_from_tab mqtt clientId "$(bashio::config mqtt.client_id)"
 set_from_tab mqtt baseTopic "$(quoted "$(bashio::config mqtt.base_topic)")"
 set_from_tab mqtt haDiscoveryPrefix "$(quoted "$(bashio::config mqtt.discovery_prefix)")"
+# The telnet interface is turned off by letting it listen only inside the container
+if bashio::config.true telnet; then
+    set_from_tab telnetServer address Any
+else
+    set_from_tab telnetServer address LocalHostIPv4
+fi
+set_from_tab telnetServer port 3015
 set_from_tab logging fileLevel "$(bashio::config log_level)"
 
 # --- The user's folder -------------------------------------------------------
@@ -249,9 +324,7 @@ for index in ${indexes}; do
         while [[ -n "${listed[${name}]:-}" ]]; do number=$((number + 1)); name="${type}_${number}"; done
         listed[${name}]=1
     fi
-    write_controller "${type}" "${name}" "${label}" "$(option "controllers[${index}].serial_port")" \
-        "$(option "controllers[${index}].server_host")" "$(option "controllers[${index}].server_port")" \
-        "$(option "controllers[${index}].server_type")" "${usb_index}"
+    write_controller "${index}" "${type}" "${name}" "${label}" "${usb_index}"
     if [[ "${type}" == "cm15a" ]]; then usb_index=$((usb_index + 1)); fi
 done
 
