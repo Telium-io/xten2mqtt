@@ -21,38 +21,30 @@ map:
   - type: app_config
     read_only: false
 # Use the computer's network directly, so that the telnet interface (port 3015) needs no entry under "ports":
-# Home Assistant would show that as a Network card.  The option "telnet" turns the interface on and off.
+# Home Assistant would show that as a Network card.  The option "telnet_interface" turns the interface on and off.
 host_network: true
+# Every setting of xten2mqtt.conf.  Controllers and devices are in files in the app's folder
 options:
-  log_level: information
-  telnet: true
-  controllers: []
   mqtt:
     tls: false
     client_id: xten2mqtt_app
     base_topic: xten2mqtt
     discovery_prefix: homeassistant
+    reconnect_delay: 5
+    keep_alive: 60
+  telnet_interface:
+    enabled: true
+    colors: true
+  logging:
+    level: information
+    debug_sources:
+      - all
+    utc: true
+    iso: true
+  general:
+    utc: true
+    iso: true
 schema:
-  log_level: list(error|warning|information|debug|all)
-  telnet: bool
-  # Any number of controllers.  Home Assistant shows the optional fields of a list or section, but hides
-  # those at the top level until the user asks for them
-  controllers:
-    - type: list(cm11a|cm15a|cm17a|lynx10plc|mr26a|w800rf32)
-      serial_port: device(subsystem=tty)?
-      server_host: str?
-      server_port: port?
-      server_type: list(rawtcp|rfc2217|avocentesp)?
-      name: match(^[A-Za-z0-9_-]{1,40}$)?
-      display_name: str?
-      area: str?
-      enabled: list(yes|no)?
-      reconnect_interval: int(10,3600)?
-      transmit_power: int(0,100)?
-      receiver_sensitivity: int(0,100)?
-      esp_port: int(1,16)?
-      esp_admin_port: port?
-      esp_password: password?
   mqtt:
     host: str?
     port: port?
@@ -62,3 +54,18 @@ schema:
     client_id: match(^[A-Za-z0-9_-]{1,64}$)
     base_topic: match(^[^+# ]+$)
     discovery_prefix: match(^[^+# ]+$)
+    reconnect_delay: int(1,3600)
+    keep_alive: int(0,65535)
+  telnet_interface:
+    enabled: bool
+    colors: bool
+  logging:
+    level: list(none|error|warning|information|debug|all)
+    debug_sources:
+      - list(all|none|general|alert|operatingsystem|telnetserver|logger|license|x10|controller|device|systemcommand|databasecontroller|daemon|mqttclient|bridge)
+    utc: bool
+    iso: bool
+  general:
+    utc: bool
+    iso: bool
+    support_codes: str?
