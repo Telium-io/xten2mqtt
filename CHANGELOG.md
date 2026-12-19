@@ -3,6 +3,10 @@
 All notable changes to XTen2MQTT are documented here.  This file is generated
 from the canonical changelog during the release process.
 
+## [1.5.0] - 2026-12-19
+- Packages for every supported Linux distribution; the program is unchanged since 1.4.6
+- Home Assistant app is no longer marked experimental
+
 ## [1.4.6] - 2026-12-19
 - Packages for 64-bit ARM (Raspberry Pi 3 and later), Debian 13
 - Home Assistant app for Intel, AMD and 64-bit ARM
