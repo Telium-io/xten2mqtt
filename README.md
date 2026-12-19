@@ -54,6 +54,7 @@ It runs as a lightweight native Linux daemon (systemd), talks to your X10 contro
 - **Robust daemon** &mdash; systemd-managed, automatic restart, PID file, structured logging with selectable levels.
 - **Built-in telnet console** for live status and diagnostics.
 - **Distribution packages** (`.deb` / `.rpm`) for all major Linux distributions &mdash; download and install.
+- **Home Assistant app** (experimental) &mdash; runs inside Home Assistant OS, with no separate Linux computer.
 
 ## Supported hardware
 
@@ -78,9 +79,11 @@ Appliance modules (one- and two-way), lamp/dimmer modules, preset-dimmers, gener
 
 > **Linux packages live on the [Releases page](https://github.com/Telium-io/xten2mqtt/releases/latest).**
 > Download the package for your distribution and install it with your package manager.
+>
+> **On Home Assistant OS**, see [Install as a Home Assistant app](#install-as-a-home-assistant-app-experimental) instead.
 
 XTen2MQTT is built with the version of Qt each distribution provides, Qt 5 or Qt 6. Packages
-are built for these distributions (x86_64):
+are built for these distributions (64-bit Intel and AMD, `x86_64`, except where the table says ARM):
 
 | File name ends | Distribution | Qt | Extra repository |
 |----------------|--------------|----|------------------|
@@ -88,6 +91,7 @@ are built for these distributions (x86_64):
 | `-rh9.rpm`, `-rh10.rpm` | AlmaLinux, Rocky Linux, Red Hat Enterprise Linux 9 and 10 | Qt 6 | **EPEL** |
 | `-d11.deb`, `-d12.deb`, `-d13.deb` | Debian 11, 12 and 13 | Qt 5 | none |
 | `-ub22.deb`, `-ub24.deb`, `-ub26.deb` | Ubuntu 22.04, 24.04 and 26.04 | Qt 5 | none |
+| `-aarch64-d13.deb` | Debian 13 and Raspberry Pi OS 13 on 64-bit ARM (Raspberry Pi 3 and later) | Qt 5 | none |
 
 **AlmaLinux, Rocky Linux and Red Hat Enterprise Linux 9 and 10** (Qt 6) need **EPEL** (Extra
 Packages for Enterprise Linux) for Qt 6 MQTT. Enable it once before installing, or the install
@@ -116,7 +120,7 @@ them with the package (`dpkg -i` alone does not install dependencies):
 sudo apt install ./xten2mqtt-<version>-<arch>-<distro>.deb
 ```
 
-A detailed, step-by-step **[installation guide (PDF)](docs/InstallationGuide.pdf)** is in `docs/`, and a copy is included in every package: it is installed alongside the program in `/usr/local/xten2mqtt/`, and is in the top folder of the `.tar.gz` release. It covers preparing Home Assistant and MQTT, installation, configuration, the telnet console, controllers, devices and entities, and the Home Assistant device pages.
+A detailed, step-by-step **[installation guide (PDF)](docs/InstallationGuide.pdf)** is in `docs/`, and a copy is included in every package: it is installed in `/usr/local/xten2mqtt/docs/`, and is in the `docs` folder of the `.tar.gz` release. It covers preparing Home Assistant and MQTT, installation, configuration, the telnet console, controllers, devices and entities, and the Home Assistant device pages.
 
 ## Configuration
 
@@ -153,8 +157,8 @@ With an MQTT broker configured in Home Assistant, XTen2MQTT's devices are **disc
 
 ### Install as a Home Assistant app (experimental)
 
-On Home Assistant OS, XTen2MQTT can run inside Home Assistant itself, with no separate Linux computer. It needs a
-64-bit Intel or AMD system; it cannot be installed on a Raspberry Pi, Home Assistant Green or Home Assistant Yellow.
+On Home Assistant OS, XTen2MQTT can run inside Home Assistant itself, with no separate Linux computer. It works on
+64-bit Intel and AMD systems, Raspberry Pi 3 and later (64-bit), Home Assistant Green and Home Assistant Yellow.
 
 [![Add the XTen2MQTT repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FTelium-io%2Fxten2mqtt)
 
@@ -167,13 +171,13 @@ If XTen2MQTT already runs on another computer, stop it first. See the [app docum
 
 ## Documentation
 
-- Installation guide &mdash; `InstallationGuide.pdf`, included in every package (installed in `/usr/local/xten2mqtt/`)
+- Installation guide &mdash; `InstallationGuide.pdf`, included in every package (installed in `/usr/local/xten2mqtt/docs/`)
 - [Configuration reference](docs/configuration.md)
 - [Changelog](CHANGELOG.md)
 
 ## Roadmap
 
-- [ ] **Home Assistant app** &mdash; support for Raspberry Pi and other ARM systems, and a web page for controller/device configuration.
+- [ ] **Home Assistant app** &mdash; a web page for controller/device configuration.
 - [ ] Expanded device-template library.
 
 ## Support

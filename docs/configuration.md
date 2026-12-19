@@ -13,6 +13,11 @@ under `/etc/xten2mqtt/samples/`. The easiest way to add hardware is to **copy a
 template** into `/etc/xten2mqtt/`, rename it, and edit a few values &mdash; see
 [The quick way](#the-quick-way-copy-a-sample) below.
 
+> **Home Assistant app:** where this page says `/etc/xten2mqtt`, use the app's folder in Home Assistant
+> (`app_configs/<id>_xten2mqtt`). In `xten2mqtt.conf`, the
+> settings marked `WARNING - HOME ASSISTANT` are set from the app's **Configuration** tab: change them there. Where it says to restart the service, restart the app. See the
+> [app documentation](../addon/DOCS.md).
+
 ## File format
 
 - Section headers are written in square brackets, e.g. `[device]`.
@@ -240,7 +245,7 @@ controller find <controller>
 
 ## Applying changes
 
-After adding or editing any file, restart the service:
+After adding or editing any file, restart the service (or the Home Assistant app):
 
 ```bash
 sudo systemctl restart xten2mqtt

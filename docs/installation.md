@@ -5,12 +5,16 @@ XTen2MQTT is distributed as native Linux packages (`.rpm` and `.deb`) on the
 step-by-step [installation guide (PDF)](InstallationGuide.pdf) is here in `docs/`, and a copy is
 included in every package.
 
+> **Home Assistant OS:** XTen2MQTT can run inside Home Assistant as an app (formerly called an add-on), with no
+> separate Linux computer. Follow [Install as a Home Assistant app](#install-as-a-home-assistant-app) below
+> instead of sections 1 to 6, which are for a Linux computer.
+
 ## 1. Prerequisites
 
-- A supported 64-bit (x86_64) Linux distribution: see the table in section 3.
+- A supported 64-bit Linux distribution, Intel/AMD (x86_64) or ARM (aarch64): see the table in section 3.
 - An X10 controller (CM11A, CM15A, CM17A or Lynx10 PLC) connected via serial or USB.
 - A reachable MQTT broker (e.g. [Mosquitto](https://mosquitto.org/)). For Home
-  Assistant, this is typically the Mosquitto broker add-on.
+  Assistant, this is typically the Mosquitto broker app (formerly add-on).
 
 ## 2. Download
 
@@ -27,6 +31,7 @@ XTen2MQTT is built with the version of Qt each distribution provides:
 | `-rh9.rpm`, `-rh10.rpm` | AlmaLinux, Rocky Linux, Red Hat Enterprise Linux 9 and 10 | Qt 6 | **EPEL** |
 | `-d11.deb`, `-d12.deb`, `-d13.deb` | Debian 11, 12 and 13 | Qt 5 | none |
 | `-ub22.deb`, `-ub24.deb`, `-ub26.deb` | Ubuntu 22.04, 24.04 and 26.04 | Qt 5 | none |
+| `-aarch64-d13.deb` | Debian 13 and Raspberry Pi OS 13 on 64-bit ARM (Raspberry Pi 3 and later) | Qt 5 | none |
 
 On version 9 and 10 of AlmaLinux, Rocky Linux and Red Hat Enterprise Linux, enable **EPEL** first (`sudo dnf install epel-release` on Alma and Rocky; see the
 [README](../README.md#download--install) for Red Hat), or the install stops with
@@ -83,7 +88,26 @@ journalctl -u xten2mqtt -f
   Discovery enabled, confirm devices appear automatically).
 - Operate an X10 device and confirm state is reflected over MQTT.
 
+## Install as a Home Assistant app
+
+The app is experimental. It works on 64-bit Intel and AMD systems, Raspberry Pi 3 and later (64-bit), Home
+Assistant Green and Home Assistant Yellow.
+
+1. If XTen2MQTT already runs on another computer with the same MQTT broker, stop it.
+2. Install and start the **Mosquitto broker** app and the **MQTT** integration, unless you have your own broker.
+3. Open **Settings > Apps > Install app**, choose **Repositories** in the top right menu, and add
+   `https://github.com/Telium-io/xten2mqtt`.
+4. Choose **XTen2MQTT** in the list and install it. Home Assistant builds the app on your system: it downloads
+   the XTen2MQTT package from GitHub and the libraries it needs from Debian, so it needs internet access and a
+   few minutes.
+5. Choose your X10 controller in the app's **Configuration** tab, then start the app.
+
+The [app documentation](../addon/DOCS.md) describes where your controller and device files are, how to edit them,
+and updates, backups and removal.
+
 ## Uninstall
+
+This is for the Linux packages. For the Home Assistant app, see its [documentation](../addon/DOCS.md).
 
 **RPM:** `sudo dnf remove xten2mqtt` &nbsp; **DEB:** `sudo apt remove xten2mqtt`
 

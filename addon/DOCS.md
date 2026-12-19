@@ -22,9 +22,7 @@ change the controller later, edit that file (see below), or delete it and restar
 
 ## Add your X10 devices
 
-Each X10 device has a small file in the app's configuration folder. The folder is inside `app_configs`
-(`addon_configs` on older versions) and its name ends in `_xten2mqtt`. You can open it with the Samba share
-or a file editor app that has access to all app configuration folders.
+Each X10 device has a small file in the app's configuration folder (see "Your files" below).
 
 1. Open the `samples` folder and copy the sample for your device, for example `lamp.device.conf`.
 2. Put the copy in the folder above `samples`. Its name must end in `.device.conf`.
@@ -35,8 +33,42 @@ or a file editor app that has access to all app configuration folders.
 The [configuration reference](https://github.com/Telium-io/xten2mqtt/blob/main/docs/configuration.md)
 describes every setting. Where it says `/etc/xten2mqtt`, use the app's configuration folder.
 
-Do not edit `xten2mqtt.conf`: the app writes it again at every start from the Configuration tab. It contains
-your MQTT password.
+## Your files
+
+Your files are in a Home Assistant folder, not inside the container. The folder is inside `app_configs`
+(`addon_configs` on older versions) and its name ends in `_xten2mqtt`. The app's **Log** tab shows the full
+name at every start.
+
+| File | What it is |
+| ---- | ---------- |
+| `*.controller.conf` | Your X10 controllers. The app makes the first one from the Configuration tab. |
+| `*.device.conf` | Your X10 devices. |
+| `samples/` | Samples to copy. Written again at every start, so do not edit them here. |
+| `xten2mqtt.conf` | Main settings. You can edit it, except the settings marked `WARNING - HOME ASSISTANT`: those are set at every start from the Configuration tab. It contains your MQTT password. |
+| `devices.state` | The last known state of your devices. Written by XTen2MQTT; do not edit it. |
+
+### Open the folder
+
+- **Samba share** app: connect from your computer to `\\<your Home Assistant address>\app_configs`.
+- **File editor** app: it shows only Home Assistant's own configuration folder at first. In its
+  **Configuration** tab, turn off `enforce_basepath`, save and restart it. Then go up to the top folder and
+  open `app_configs`.
+
+Restart XTen2MQTT after every change: it reads its files only when it starts.
+
+### Updates, backups and removal
+
+- **Updates** keep your files. Only `samples` is written again. In `xten2mqtt.conf`, only the settings from the
+  Configuration tab are updated.
+- **Backups:** your files are in every Home Assistant backup that includes this app. Restoring the app
+  replaces the whole folder with the copy in the backup.
+- **Uninstalling** keeps your files, unless you choose to delete the app's data too.
+
+### Other settings
+
+The Configuration tab has the settings most people need. The others, such as local time instead of UTC, or the
+console colours, are in `xten2mqtt.conf`: edit them there and restart the app. Leave `address` and `port` in
+`[telnetServer]` as they are, or the console cannot be reached.
 
 ## Management console
 
