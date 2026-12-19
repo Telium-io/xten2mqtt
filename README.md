@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/packages-deb%20%7C%20rpm-blue" alt="Packages: deb | rpm">
   <img src="https://img.shields.io/badge/license-Proprietary-red" alt="License: Proprietary">
   <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-MQTT%20Discovery-41BDF5" alt="Home Assistant MQTT Discovery"></a>
+  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=accounting%40telium.io&amp;item_name=Buy+us+a+coffee+-+XTen2MQTT&amp;currency_code=USD&amp;no_shipping=1"><img src="https://img.shields.io/badge/Buy%20us%20a%20coffee-PayPal-FFDD00?logo=paypal&amp;logoColor=white" alt="Buy us a coffee (PayPal)"></a>
 </p>
 
 ---
@@ -39,6 +40,7 @@ It runs as a lightweight native Linux daemon (systemd), talks to your X10 contro
 - [Documentation](#documentation)
 - [Roadmap](#roadmap)
 - [Support](#support)
+- [Buy us a coffee](#buy-us-a-coffee)
 - [License](#license)
 
 ## Features
@@ -171,6 +173,20 @@ XTen2MQTT is developed and supported by **[Telium](https://www.telium.io)**.
 
 - Commercial support &amp; licensing: <https://www.telium.io> &middot; support@telium.io
 - Bugs &amp; feature requests: please use the [issue tracker](https://github.com/Telium-io/xten2mqtt/issues).
+
+## Buy us a coffee
+
+If XTen2MQTT is useful to you, you can buy us a coffee &#9749; through PayPal (card or PayPal account):
+
+<p>
+  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=accounting%40telium.io&amp;item_name=Buy+us+a+coffee+-+XTen2MQTT&amp;currency_code=USD&amp;no_shipping=1&amp;amount=5.00"><img src="https://img.shields.io/badge/%E2%98%95%20one%20coffee-%245-FFDD00?logo=paypal" alt="One coffee: $5"></a>
+  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=accounting%40telium.io&amp;item_name=Buy+us+a+coffee+-+XTen2MQTT&amp;currency_code=USD&amp;no_shipping=1&amp;amount=10.00"><img src="https://img.shields.io/badge/%E2%98%95%E2%98%95%20two%20coffees-%2410-FFDD00?logo=paypal" alt="Two coffees: $10"></a>
+  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=accounting%40telium.io&amp;item_name=Buy+us+a+coffee+-+XTen2MQTT&amp;currency_code=USD&amp;no_shipping=1&amp;amount=25.00"><img src="https://img.shields.io/badge/%E2%98%95%E2%98%95%E2%98%95%20a%20round-%2425-FFDD00?logo=paypal" alt="A round: $25"></a>
+  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=accounting%40telium.io&amp;item_name=Buy+us+a+coffee+-+XTen2MQTT&amp;currency_code=USD&amp;no_shipping=1"><img src="https://img.shields.io/badge/your%20choice-any%20amount-FFDD00?logo=paypal" alt="Any amount"></a>
+</p>
+
+Amounts are in US dollars. This is a thank-you to the developers, not a charitable donation, and it is not
+needed to use XTen2MQTT.
 
 ## License
 
