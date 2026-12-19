@@ -89,9 +89,6 @@ are built for these distributions (x86_64):
 | `-d11.deb`, `-d12.deb`, `-d13.deb` | Debian 11, 12 and 13 | Qt 5 | none |
 | `-ub22.deb`, `-ub24.deb`, `-ub26.deb` | Ubuntu 22.04, 24.04 and 26.04 | Qt 5 | none |
 
-The Qt 5 builds have Qt MQTT built in and need only standard Qt 5 libraries, which the package
-manager installs from the distribution's own repositories.
-
 **AlmaLinux, Rocky Linux and Red Hat Enterprise Linux 9 and 10** (Qt 6) need **EPEL** (Extra
 Packages for Enterprise Linux) for Qt 6 MQTT. Enable it once before installing, or the install
 stops with "nothing provides libQt6Mqtt.so.6":
