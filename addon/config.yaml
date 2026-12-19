@@ -1,0 +1,48 @@
+# Home Assistant app: XTen2MQTT (X10 to MQTT bridge).  Copyright: Telium
+name: XTen2MQTT
+version: "1.4.3"
+slug: xten2mqtt
+description: X10 to MQTT gateway - X10 lamps, appliances, remotes and sensors in Home Assistant
+url: https://github.com/Telium-io/xten2mqtt
+arch:
+  - amd64
+startup: services
+boot: auto
+stage: experimental
+init: false
+# A clean stop can take up to 30 seconds (the program closes its ports and MQTT connection in stages)
+timeout: 40
+services:
+  - mqtt:want
+# Serial controllers (CM11A, CM17A, LynX-10, W800RF32, MR26A) and the USB CM15A
+uart: true
+usb: true
+map:
+  - type: app_config
+    read_only: false
+# The management console has no password, so its port is closed until the user opens it
+ports:
+  3015/tcp: null
+options:
+  log_level: information
+  controller_type: none
+  controller_network_type: rawtcp
+  mqtt_tls: false
+  mqtt_client_id: xten2mqtt_app
+  mqtt_base_topic: xten2mqtt
+  mqtt_discovery_prefix: homeassistant
+schema:
+  log_level: list(error|warning|information|debug|all)
+  controller_type: list(none|cm11a|cm15a|cm17a|lynx10plc|mr26a|w800rf32)
+  controller_serial_port: device(subsystem=tty)?
+  controller_network_type: list(rawtcp|rfc2217)
+  controller_host: str?
+  controller_port: port?
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_username: str?
+  mqtt_password: password?
+  mqtt_tls: bool
+  mqtt_client_id: match(^[A-Za-z0-9_-]{1,64}$)
+  mqtt_base_topic: match(^[^+# ]+$)
+  mqtt_discovery_prefix: match(^[^+# ]+$)

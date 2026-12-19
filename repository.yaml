@@ -1,0 +1,4 @@
+# Makes this GitHub project a Home Assistant app repository (the app is in addon/)
+name: Telium XTen2MQTT
+url: https://github.com/Telium-io/xten2mqtt
+maintainer: Telium <support@telium.io>

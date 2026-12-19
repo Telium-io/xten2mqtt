@@ -1,0 +1,5 @@
+#!/command/with-contenv bashio
+# Runs XTen2MQTT in the foreground; its log file is this app's Log tab.  Copyright: Telium
+ln -sf /proc/1/fd/1 /var/log/xten2mqtt
+cd /usr/local/xten2mqtt
+exec /usr/local/xten2mqtt/xten2mqtt --foreground

@@ -151,7 +151,19 @@ The daemon runs from `/usr/local/xten2mqtt/` and writes its PID to `/run/xten2mq
 
 With an MQTT broker configured in Home Assistant, XTen2MQTT's devices are **discovered automatically** &mdash; no manual entity configuration. Lamps and dimmers appear as lights, appliance modules as switches, and two-way modules report state back to Home Assistant. A "Restart Bridge" button is exposed so you can restart the gateway from the HA UI.
 
-> A native Home Assistant **add-on (Docker)** that installs XTen2MQTT directly from the Home Assistant UI is on the [roadmap](#roadmap).
+### Install as a Home Assistant app (experimental)
+
+On Home Assistant OS, XTen2MQTT can run inside Home Assistant itself, with no separate Linux computer. It needs a
+64-bit Intel or AMD system; it cannot be installed on a Raspberry Pi, Home Assistant Green or Home Assistant Yellow.
+
+[![Add the XTen2MQTT repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FTelium-io%2Fxten2mqtt)
+
+1. Click the button above. Or, in Home Assistant, open **Settings > Apps > Install app**, choose **Repositories** in the
+   top right menu, and add `https://github.com/Telium-io/xten2mqtt`.
+2. Choose **XTen2MQTT** in the list and install it. The first installation takes a few minutes.
+3. Choose your X10 controller in the **Configuration** tab, then start the app.
+
+If XTen2MQTT already runs on another computer, stop it first. See the [app documentation](addon/DOCS.md).
 
 ## Documentation
 
@@ -161,7 +173,7 @@ With an MQTT broker configured in Home Assistant, XTen2MQTT's devices are **disc
 
 ## Roadmap
 
-- [ ] **Home Assistant add-on** &mdash; a Docker image installable directly from the Home Assistant Add-on Store, with an Ingress web UI for controller/device configuration.
+- [ ] **Home Assistant app** &mdash; support for Raspberry Pi and other ARM systems, and a web page for controller/device configuration.
 - [ ] Expanded device-template library.
 
 ## Support

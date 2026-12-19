@@ -1,9 +1,12 @@
-# Home Assistant Add-on (planned)
+# XTen2MQTT
 
-This directory is a placeholder for the upcoming **XTen2MQTT Home Assistant add-on** &mdash;
-a Docker image installable directly from the Home Assistant Add-on Store, with an Ingress
-web UI for configuring controllers and devices.
+X10 to MQTT gateway for Home Assistant. Your X10 lamps, appliances, remotes and sensors appear in
+Home Assistant as devices, through an X10 controller on a serial port, USB or the network.
 
-It is **not built yet**. The add-on will reuse the same XTen2MQTT gateway that the Linux
-packages install; this repository's layout reserves this location so the add-on can be
-added without disturbing the Linux-package download path.
+Works with the CM11A, CM15A, CM17A, Marrick LynX-10 PLC, MR26A and W800RF32.
+
+**This app is experimental and needs a 64-bit Intel or AMD system (amd64).** It cannot be installed on a
+Raspberry Pi, Home Assistant Green or Home Assistant Yellow.
+
+By installing the app you accept the
+[licence agreement](https://github.com/Telium-io/xten2mqtt/blob/main/LICENSE).

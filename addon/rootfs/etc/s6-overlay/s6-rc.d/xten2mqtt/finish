@@ -1,0 +1,13 @@
+#!/command/with-contenv bashio
+# After XTen2MQTT ends.  Exit code 2 is a restart asked for in Home Assistant ("Restart Bridge"):
+# the program is started again.  Any other end stops the app.  Copyright: Telium
+# $1: exit code (256 when ended by a signal), $2: the signal
+code="$1"
+if [[ "${code}" -eq 2 ]]; then
+    bashio::log.info "Restarting XTen2MQTT as requested"
+    exit 0
+fi
+[[ "${code}" -eq 256 ]] && code=$((128 + $2))
+bashio::log.info "XTen2MQTT ended (exit code ${code})"
+echo "${code}" > /run/s6-linux-init-container-results/exitcode
+exec /run/s6/basedir/bin/halt
