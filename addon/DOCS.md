@@ -86,7 +86,7 @@ This example adds a lamp. Use the same steps to edit any other file.
 
    Move with the arrow keys and type your changes; the comments in the file explain each setting. To save, press
    Ctrl+O, then Enter. To leave the editor, press Ctrl+X.
-5. **Restart XTen2MQTT:** open **Settings > Apps > XTen2MQTT** and choose **Restart**. Then check the **Log** tab.
+5. **Restart XTen2MQTT:** open **Settings > Apps > XTen2MQTT** and choose **Restart**. Then check the **Log** tab: it shows any mistake found in your files.
 
 If a command answers `Permission denied`, put `sudo` in front of it, for example `sudo nano xten2mqtt.conf`.
 
