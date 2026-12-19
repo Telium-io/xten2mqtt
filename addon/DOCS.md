@@ -125,7 +125,14 @@ The telnet interface helps you set up and troubleshoot your X10 system. With it 
 - watch the X10 messages a controller hears, send X10 commands, and see the state of the bridge, controllers and
   devices.
 
-Connect with `telnet <your Home Assistant address> 3015`, and type `help` for the list of commands.
+To connect, use either of these:
+
+- On the app's **Info** tab, choose **Telnet Interface** (or **Open Web UI**). Your browser starts the telnet program
+  of your computer. The computer must have a program that opens `telnet://` links; Windows has none until you
+  set one up.
+- In a terminal window on your computer, type `telnet <your Home Assistant address> 3015`.
+
+Type `help` for the list of commands.
 
 It is on when you install the app. **It has no password**, so anyone on your network can use it. To turn it off,
 switch off **Enable telnet** under **Telnet interface** in the Configuration tab, and restart the app.

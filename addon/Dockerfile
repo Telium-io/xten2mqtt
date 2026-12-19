@@ -18,7 +18,7 @@ RUN set -e; \
     curl -fsSL --retry 3 -o /tmp/xten2mqtt.deb "https://github.com/Telium-io/xten2mqtt/releases/download/v${XTEN2MQTT_VERSION}/xten2mqtt-${XTEN2MQTT_VERSION}-${cpu}-d13.deb"; \
     echo "${sum}  /tmp/xten2mqtt.deb" | sha256sum -c -; \
     apt-get update; \
-    apt-get install -y --no-install-recommends /tmp/xten2mqtt.deb; \
+    apt-get install -y --no-install-recommends busybox /tmp/xten2mqtt.deb; \
     rm -rf /tmp/xten2mqtt.deb /var/lib/apt/lists/*; \
     mkdir -p /usr/share/xten2mqtt; \
     mv /etc/xten2mqtt/samples /etc/xten2mqtt/xten2mqtt.conf /usr/share/xten2mqtt/; \

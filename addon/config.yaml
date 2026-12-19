@@ -23,6 +23,11 @@ map:
 # Use the computer's network directly, so that the telnet interface (port 3015) needs no entry under "ports":
 # Home Assistant would show that as a Network card.  The option "telnet_interface" turns the interface on and off.
 host_network: true
+# The Telnet Interface page, shown inside Home Assistant (port 0: Home Assistant chooses a free port)
+ingress: true
+ingress_port: 0
+panel_title: Telnet Interface
+panel_icon: mdi:console
 # Every setting of xten2mqtt.conf.  Controllers and devices are in files in the app's folder
 options:
   general:

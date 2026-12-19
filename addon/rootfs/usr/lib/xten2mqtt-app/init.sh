@@ -101,6 +101,11 @@ list_serial_ports() {
 }
 
 umask 022
+# The Telnet Interface page (served by the telnet-page service) says so when the telnet interface is off
+mkdir -p /run/telnet-page
+if bashio::config.true telnet_interface.enabled; then telnet_state=on; else telnet_state=off; fi
+sed "s/data-state=\"@STATE@\"/data-state=\"${telnet_state}\"/" /usr/share/xten2mqtt-app/telnet.html > /run/telnet-page/index.html
+
 mkdir -p /config/samples
 cp -f "${DEFAULTS}"/samples/* /config/samples/
 bashio::log.info "Your controller and device files are in the Home Assistant folder ${FOLDER} (next to /config, not in it)"

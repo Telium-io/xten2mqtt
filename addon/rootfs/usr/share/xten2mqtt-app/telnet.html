@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Telnet Interface page of the XTen2MQTT app: opens a telnet:// link, so that the browser starts the
+     telnet program of the user's computer.  @STATE@ becomes on or off when the app starts.  Copyright: Telium -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telnet Interface</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 Roboto, sans-serif; max-width: 40em; margin: 2em auto; padding: 0 1em; }
+  a.button { display: inline-block; padding: .7em 1.4em; border-radius: 2em; background: #0288d1; color: #fff;
+             text-decoration: none; font-weight: 500; }
+  code { font-size: 1.05em; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body data-state="@STATE@">
+<h1>Telnet Interface</h1>
+<div id="on" hidden>
+  <p>Your telnet program should open now. If it does not, choose the button:</p>
+  <p><a class="button" id="open">Open telnet</a></p>
+  <p>If nothing happens, your computer has no program that opens telnet links. Start your telnet program
+     yourself and connect to:</p>
+  <p>Address: <code id="host"></code><br>Port: <code>3015</code></p>
+  <p>Or type in a terminal window: <code id="command"></code></p>
+</div>
+<div id="off" hidden>
+  <p>The telnet interface is turned off. To use it, switch on <b>Enable telnet</b> under <b>Telnet interface</b>
+     in the app's <b>Configuration</b> tab, save, and restart the app.</p>
+</div>
+<script>
+  const on = document.body.dataset.state === "on";
+  document.getElementById(on ? "on" : "off").hidden = false;
+  if (on) {
+    // The telnet interface is on the same computer as Home Assistant, so it has the address in use now
+    const host = location.hostname, link = "telnet://" + host + ":3015";
+    document.getElementById("host").textContent = host;
+    document.getElementById("command").textContent = "telnet " + host + " 3015";
+    document.getElementById("open").href = link;
+    location.href = link;
+  }
+</script>
+</body>
+</html>

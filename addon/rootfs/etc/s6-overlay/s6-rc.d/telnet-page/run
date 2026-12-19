@@ -1,0 +1,6 @@
+#!/command/with-contenv bashio
+# Serves the Telnet Interface page, which starts the telnet program on the user's own computer.
+# Only Home Assistant can reach it (behind its login): it listens on Home Assistant's internal network
+# and answers only the Supervisor, 172.30.32.2.  Copyright: Telium
+printf 'A:172.30.32.2\nD:*\n' > /run/telnet-page.conf
+exec busybox httpd -f -p "$(bashio::app.ip_address):$(bashio::app.ingress_port)" -c /run/telnet-page.conf -h /run/telnet-page
