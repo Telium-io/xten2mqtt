@@ -1,4 +1,43 @@
 configuration:
+  general:
+    name: General
+    description: Times in the telnet interface and inside messages, and support codes.
+    fields:
+      utc:
+        name: Times in UTC
+        description: Turn off to use local time.
+      iso:
+        name: Times in ISO format
+        description: For example 2026-12-17T14:16:06Z, or Thu Dec 17 14:16:06 2026 when off.
+      support_codes:
+        name: Support codes
+        description: Leave empty, unless Telium support gives you codes. Separate several with |.
+  logging:
+    name: Log
+    description: What XTen2MQTT writes to the Log tab.
+    fields:
+      level:
+        name: Log level
+        description: Messages of this level and the more important ones are shown.
+      debug_sources:
+        name: Debug sources
+        description: Parts of XTen2MQTT whose debug messages are shown. Used only with the log levels debug and all.
+      utc:
+        name: Times in UTC
+        description: Turn off to use local time at the start of each line.
+      iso:
+        name: Times in ISO format
+        description: For example 2026-12-17T14:16:06Z, or Thu Dec 17 14:16:06 2026 when off.
+  telnet_interface:
+    name: Telnet interface
+    description: Management console of XTen2MQTT, on port 3015.
+    fields:
+      enabled:
+        name: Enable telnet
+        description: It has no password, so turn it off if you do not trust everyone on your network.
+      colors:
+        name: Use colors (ANSI)
+        description: Turn off if your telnet program shows strange characters.
   mqtt:
     name: MQTT broker
     description: Leave the host empty to use the broker Home Assistant provides.
@@ -33,42 +72,3 @@ configuration:
       keep_alive:
         name: Keep-alive interval
         description: Seconds between the messages that keep the connection open, 0 to 65535. 0 turns them off.
-  telnet_interface:
-    name: Telnet interface
-    description: Management console of XTen2MQTT, on port 3015.
-    fields:
-      enabled:
-        name: Enable telnet
-        description: It has no password, so turn it off if you do not trust everyone on your network.
-      colors:
-        name: Use colors (ANSI)
-        description: Turn off if your telnet program shows strange characters.
-  logging:
-    name: Log
-    description: What XTen2MQTT writes to the Log tab.
-    fields:
-      level:
-        name: Log level
-        description: Messages of this level and the more important ones are shown.
-      debug_sources:
-        name: Debug sources
-        description: Parts of XTen2MQTT whose debug messages are shown. Used only with the log levels debug and all.
-      utc:
-        name: Times in UTC
-        description: Turn off to use local time at the start of each line.
-      iso:
-        name: Times in ISO format
-        description: For example 2026-12-17T14:16:06Z, or Thu Dec 17 14:16:06 2026 when off.
-  general:
-    name: General
-    description: Times in the telnet interface and inside messages, and support codes.
-    fields:
-      utc:
-        name: Times in UTC
-        description: Turn off to use local time.
-      iso:
-        name: Times in ISO format
-        description: For example 2026-12-17T14:16:06Z, or Thu Dec 17 14:16:06 2026 when off.
-      support_codes:
-        name: Support codes
-        description: Leave empty, unless Telium support gives you codes. Separate several with |.

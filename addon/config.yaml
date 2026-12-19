@@ -25,6 +25,18 @@ map:
 host_network: true
 # Every setting of xten2mqtt.conf.  Controllers and devices are in files in the app's folder
 options:
+  general:
+    utc: true
+    iso: true
+  logging:
+    level: information
+    debug_sources:
+      - all
+    utc: true
+    iso: true
+  telnet_interface:
+    enabled: true
+    colors: true
   mqtt:
     tls: false
     client_id: xten2mqtt_app
@@ -32,19 +44,20 @@ options:
     discovery_prefix: homeassistant
     reconnect_delay: 5
     keep_alive: 60
-  telnet_interface:
-    enabled: true
-    colors: true
-  logging:
-    level: information
-    debug_sources:
-      - all
-    utc: true
-    iso: true
-  general:
-    utc: true
-    iso: true
 schema:
+  general:
+    utc: bool
+    iso: bool
+    support_codes: str?
+  logging:
+    level: list(none|error|warning|information|debug|all)
+    debug_sources:
+      - list(all|none|general|alert|operatingsystem|telnetserver|logger|license|x10|controller|device|systemcommand|databasecontroller|daemon|mqttclient|bridge)
+    utc: bool
+    iso: bool
+  telnet_interface:
+    enabled: bool
+    colors: bool
   mqtt:
     host: str?
     port: port?
@@ -56,16 +69,3 @@ schema:
     discovery_prefix: match(^[^+# ]+$)
     reconnect_delay: int(1,3600)
     keep_alive: int(0,65535)
-  telnet_interface:
-    enabled: bool
-    colors: bool
-  logging:
-    level: list(none|error|warning|information|debug|all)
-    debug_sources:
-      - list(all|none|general|alert|operatingsystem|telnetserver|logger|license|x10|controller|device|systemcommand|databasecontroller|daemon|mqttclient|bridge)
-    utc: bool
-    iso: bool
-  general:
-    utc: bool
-    iso: bool
-    support_codes: str?
