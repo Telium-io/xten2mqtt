@@ -18,6 +18,12 @@
   <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=accounting%40telium.io&amp;item_name=Buy+us+a+coffee+-+XTen2MQTT&amp;currency_code=USD&amp;no_shipping=1"><img src="https://img.shields.io/badge/Buy%20us%20a%20coffee-PayPal-FFDD00?logo=paypal&amp;logoColor=white" alt="Buy us a coffee (PayPal)"></a>
 </p>
 
+<p align="center">
+  <strong>Using Home Assistant OS?</strong> Add this repository to your Home Assistant, then install the XTen2MQTT app:<br><br>
+  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FTelium-io%2Fxten2mqtt"><img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Add the XTen2MQTT repository to Home Assistant"></a><br>
+  <a href="#install-as-a-home-assistant-app">Installation steps</a> &middot; <a href="#download--install">Other Linux systems</a>
+</p>
+
 ---
 
 ## Overview
@@ -165,7 +171,7 @@ On Home Assistant OS, XTen2MQTT can run inside Home Assistant itself, with no se
 1. Click the button above. Or, in Home Assistant, open **Settings > Apps > Install app**, choose **Repositories** in the
    top right menu, and add `https://github.com/Telium-io/xten2mqtt`.
 2. Choose **XTen2MQTT** in the list and install it. The first installation takes a few minutes.
-3. Choose your X10 controller in the **Configuration** tab, then start the app.
+3. Start the app, then add your X10 controller and devices to the app's files, as the app's **Documentation** tab shows.
 
 If XTen2MQTT already runs on another computer, stop it first. See the [app documentation](addon/DOCS.md).
 
