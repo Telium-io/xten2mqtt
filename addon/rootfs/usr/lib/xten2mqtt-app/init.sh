@@ -117,7 +117,7 @@ set_from_tab logging fileLevel "$(bashio::config log_level)"
 umask 022
 mkdir -p /config/samples
 cp -f "${DEFAULTS}"/samples/* /config/samples/
-bashio::log.info "Your controller and device files are in the Home Assistant folder ${FOLDER}"
+bashio::log.info "Your controller and device files are in the Home Assistant folder ${FOLDER} (next to /config, not in it)"
 bashio::log.info "To edit them, use the Samba share or File editor app: see this app's Documentation tab."
 if ! compgen -G "/config/*.device.conf" > /dev/null; then
     bashio::log.info "No X10 devices yet: copy a file from ${FOLDER}/samples to ${FOLDER}, edit it, then restart the app."

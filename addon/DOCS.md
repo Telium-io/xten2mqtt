@@ -35,9 +35,10 @@ describes every setting. Where it says `/etc/xten2mqtt`, use the app's configura
 
 ## Your files
 
-Your files are in a Home Assistant folder, not inside the container. The folder is inside `app_configs`
-(`addon_configs` on older versions) and its name ends in `_xten2mqtt`. The app's **Log** tab shows the full
-name at every start.
+Your files are in a Home Assistant folder of their own. **They are not in `/config`**, which holds Home
+Assistant's own settings. The folder is next to it, inside `app_configs`, and its name ends in `_xten2mqtt`.
+The app's **Log** tab shows the full name at every start. Some Home Assistant apps show `app_configs` under
+its earlier name, `addon_configs`: it is the same folder.
 
 | File | What it is |
 | ---- | ---------- |
@@ -53,6 +54,8 @@ name at every start.
 - **File editor** app: it shows only Home Assistant's own configuration folder at first. In its
   **Configuration** tab, turn off `enforce_basepath`, save and restart it. Then go up to the top folder and
   open `app_configs`.
+- **Terminal** (an SSH or terminal app): `ls -d /a*_configs/*_xten2mqtt` shows the folder. Edit a file with
+  `nano` and its full path; if permission is denied, put `sudo` in front.
 
 Restart XTen2MQTT after every change: it reads its files only when it starts.
 

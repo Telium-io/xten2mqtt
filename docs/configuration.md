@@ -14,7 +14,7 @@ template** into `/etc/xten2mqtt/`, rename it, and edit a few values &mdash; see
 [The quick way](#the-quick-way-copy-a-sample) below.
 
 > **Home Assistant app:** where this page says `/etc/xten2mqtt`, use the app's folder in Home Assistant
-> (`app_configs/<id>_xten2mqtt`). In `xten2mqtt.conf`, the
+> (`app_configs/<id>_xten2mqtt`, which is next to `/config`, not in it). In `xten2mqtt.conf`, the
 > settings marked `WARNING - HOME ASSISTANT` are set from the app's **Configuration** tab: change them there. Where it says to restart the service, restart the app. See the
 > [app documentation](../addon/DOCS.md).
 
