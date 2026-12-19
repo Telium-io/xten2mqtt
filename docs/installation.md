@@ -1,12 +1,13 @@
 # Installation guide
 
-XTen2MQTT is distributed as native Linux packages (`.rpm` and `.deb`). A PDF copy
-of this guide is included in every package and attached to each
-[GitHub release](https://github.com/Telium-io/xten2mqtt/releases/latest).
+XTen2MQTT is distributed as native Linux packages (`.rpm` and `.deb`) on the
+[GitHub release](https://github.com/Telium-io/xten2mqtt/releases/latest) page. The full
+step-by-step [installation guide (PDF)](InstallationGuide.pdf) is here in `docs/`, and a copy is
+included in every package.
 
 ## 1. Prerequisites
 
-- A supported Linux distribution (64-bit or ARM; see the release assets).
+- A supported 64-bit (x86_64) Linux distribution: see the table in section 3.
 - An X10 controller (CM11A, CM15A, CM17A or Lynx10 PLC) connected via serial or USB.
 - A reachable MQTT broker (e.g. [Mosquitto](https://mosquitto.org/)). For Home
   Assistant, this is typically the Mosquitto broker add-on.
@@ -18,16 +19,30 @@ Download the package for your distribution from the
 
 ## 3. Install
 
-**RPM-based** (Red Hat, Rocky, Alma, Fedora, openSUSE, Amazon Linux):
+XTen2MQTT is built with the version of Qt each distribution provides:
+
+| File name ends | Distribution | Qt | Extra repository |
+|----------------|--------------|----|------------------|
+| `-rh8.rpm` | AlmaLinux, Rocky Linux, Red Hat Enterprise Linux 8 | Qt 5 | none |
+| `-rh9.rpm`, `-rh10.rpm` | AlmaLinux, Rocky Linux, Red Hat Enterprise Linux 9 and 10 | Qt 6 | **EPEL** |
+| `-d11.deb`, `-d12.deb`, `-d13.deb` | Debian 11, 12 and 13 | Qt 5 | none |
+| `-ub22.deb`, `-ub24.deb`, `-ub26.deb` | Ubuntu 22.04, 24.04 and 26.04 | Qt 5 | none |
+
+The Qt 5 builds have Qt MQTT built in. On version 9 and 10 of AlmaLinux, Rocky Linux and Red Hat
+Enterprise Linux, enable **EPEL** first (`sudo dnf install epel-release` on Alma and Rocky; see the
+[README](../README.md#download--install) for Red Hat), or the install stops with
+"nothing provides libQt6Mqtt.so.6".
+
+**RPM-based** (AlmaLinux, Rocky Linux, Red Hat Enterprise Linux 8, 9 and 10):
 
 ```bash
 sudo dnf install ./xten2mqtt-<version>-<arch>-<distro>.rpm
 ```
 
-**DEB-based** (Debian, Ubuntu, Raspbian):
+**DEB-based** (Debian 11, 12 and 13; Ubuntu 22.04, 24.04 and 26.04):
 
 ```bash
-sudo apt install ./xten2mqtt_<version>_<arch>_<distro>.deb
+sudo apt install ./xten2mqtt-<version>-<arch>-<distro>.deb
 ```
 
 The package installs the daemon to `/usr/local/xten2mqtt/`, configuration to
@@ -35,8 +50,8 @@ The package installs the daemon to `/usr/local/xten2mqtt/`, configuration to
 
 ### Host security (SELinux)
 
-On distributions that enforce **SELinux** (Red Hat, Rocky, Alma, Fedora, Amazon
-Linux), the package's install scripts automatically apply the file contexts and
+On distributions that enforce **SELinux** (AlmaLinux, Rocky Linux and Red Hat
+Enterprise Linux), the package's install scripts automatically apply the file contexts and
 policy adjustments the daemon needs to start under systemd and to access its
 serial/USB controller. No manual `semanage`/`restorecon` steps are required for a
 standard installation. If you run a heavily customised policy, review the

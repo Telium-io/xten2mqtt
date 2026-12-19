@@ -77,37 +77,47 @@ Appliance modules (one- and two-way), lamp/dimmer modules, preset-dimmers, gener
 > **Linux packages live on the [Releases page](https://github.com/Telium-io/xten2mqtt/releases/latest).**
 > Download the package for your distribution and install it with your package manager.
 
-**RPM-based** (Red Hat, Rocky, Alma, Fedora, openSUSE, Amazon Linux):
+XTen2MQTT is built with the version of Qt each distribution provides, Qt 5 or Qt 6. Packages
+are built for these distributions (x86_64):
 
-XTen2MQTT needs Qt 6, which AlmaLinux, Rocky Linux and Red Hat Enterprise Linux provide only
-through **EPEL** (Extra Packages for Enterprise Linux). Enable it once before installing, or the
-install stops with "nothing provides libQt6Mqtt.so.6" (Fedora needs no extra repository):
+| File name ends | Distribution | Qt | Extra repository |
+|----------------|--------------|----|------------------|
+| `-rh8.rpm` | AlmaLinux, Rocky Linux, Red Hat Enterprise Linux 8 | Qt 5 | none |
+| `-rh9.rpm`, `-rh10.rpm` | AlmaLinux, Rocky Linux, Red Hat Enterprise Linux 9 and 10 | Qt 6 | **EPEL** |
+| `-d11.deb`, `-d12.deb`, `-d13.deb` | Debian 11, 12 and 13 | Qt 5 | none |
+| `-ub22.deb`, `-ub24.deb`, `-ub26.deb` | Ubuntu 22.04, 24.04 and 26.04 | Qt 5 | none |
+
+The Qt 5 builds have Qt MQTT built in and need only standard Qt 5 libraries, which the package
+manager installs from the distribution's own repositories.
+
+**AlmaLinux, Rocky Linux and Red Hat Enterprise Linux 9 and 10** (Qt 6) need **EPEL** (Extra
+Packages for Enterprise Linux) for Qt 6 MQTT. Enable it once before installing, or the install
+stops with "nothing provides libQt6Mqtt.so.6":
 
 ```bash
-# AlmaLinux / Rocky Linux
+# AlmaLinux / Rocky Linux 9 and 10
 sudo dnf install epel-release
 
-# Red Hat Enterprise Linux 9
+# Red Hat Enterprise Linux 9 (for version 10, use 10 in place of 9 in both lines)
 sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
 sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 ```
 
-Then install the package; `dnf` brings in the Qt 6 libraries and libusb:
+Then install the package; `dnf` brings in the Qt libraries and libusb (version 8 needs no extra
+repository):
 
 ```bash
 sudo dnf install ./xten2mqtt-<version>-<arch>-<distro>.rpm
 ```
 
-**DEB-based** (Debian, Ubuntu, Raspbian):
-
-The Qt 6 libraries are in the standard repositories, and `apt` installs them with the package
-(`dpkg -i` alone does not install dependencies):
+**Debian and Ubuntu** (Qt 5): the libraries are in the standard repositories, and `apt` installs
+them with the package (`dpkg -i` alone does not install dependencies):
 
 ```bash
 sudo apt install ./xten2mqtt-<version>-<arch>-<distro>.deb
 ```
 
-A detailed, step-by-step **installation guide** (`InstallationGuide.pdf`) is included in every package: it is installed alongside the program in `/usr/local/xten2mqtt/`, and is in the top folder of the `.tar.gz` release. It covers preparing Home Assistant and MQTT, installation, configuration, the telnet console, controllers, devices and entities, and the Home Assistant device pages.
+A detailed, step-by-step **[installation guide (PDF)](docs/InstallationGuide.pdf)** is in `docs/`, and a copy is included in every package: it is installed alongside the program in `/usr/local/xten2mqtt/`, and is in the top folder of the `.tar.gz` release. It covers preparing Home Assistant and MQTT, installation, configuration, the telnet console, controllers, devices and entities, and the Home Assistant device pages.
 
 ## Configuration
 
