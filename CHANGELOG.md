@@ -3,12 +3,17 @@
 All notable changes to XTen2MQTT are documented here.  This file is generated
 from the canonical changelog during the release process.
 
+## [1.6.0] - 2026-12-19
+- LynX-10: questions asked at connect are sent once, and no longer log "Packet not found in transmit list"
+- LynX-10: a late reply no longer risks stopping the program
+- Home Assistant app: the Configuration tab has every main setting; controllers and devices are in files
+- Home Assistant app: telnet interface on port 3015 is on by default, with a switch in the Configuration tab
+- Home Assistant app: Open Web UI button starts the telnet program on your computer
+- Home Assistant app: step-by-step help for editing your files in a terminal, with pictures
+- Installation guide: Home Assistant app chapters with new pictures
+
 ## [1.5.0] - 2026-12-19
 - Packages for every supported Linux distribution; the program is unchanged since 1.4.6
-- Home Assistant app: add any number of X10 controllers, of any model, with all their settings, in the Configuration tab
-- Home Assistant app: telnet interface on port 3015 is on by default, with a switch in the Configuration tab
-- Home Assistant app: the MQTT broker has its own section in the Configuration tab
-- Home Assistant app: step-by-step help for editing your files in a terminal
 
 ## [1.4.6] - 2026-12-19
 - Packages for 64-bit ARM (Raspberry Pi 3 and later), Debian 13
