@@ -1,6 +1,6 @@
 # Home Assistant app: XTen2MQTT (X10 to MQTT bridge).  Copyright: Telium
 name: XTen2MQTT
-version: "1.4.6"
+version: "1.6.0"
 slug: xten2mqtt
 description: X10 to MQTT gateway - X10 lamps, appliances, remotes and sensors in Home Assistant
 url: https://github.com/Telium-io/xten2mqtt

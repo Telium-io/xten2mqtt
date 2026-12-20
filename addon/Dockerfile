@@ -4,9 +4,9 @@ FROM ghcr.io/home-assistant/base-debian:trixie
 
 # The published packages to install (one per processor type) and their checksums.  The release script
 # updates these, with version and arch in config.yaml, when it publishes the Debian 13 packages.
-ARG XTEN2MQTT_VERSION=1.4.6
-ARG XTEN2MQTT_SHA256_AMD64=04f6b4ae803966a44964c54567ed8af2a6a50ed254788706e259fbab9a449a5a
-ARG XTEN2MQTT_SHA256_ARM64=738f13fe41e32b717adb21563eb2ee568a06c44db101037a905835a75adc344f
+ARG XTEN2MQTT_VERSION=1.6.0
+ARG XTEN2MQTT_SHA256_AMD64=70b7db81f63b678f787105ee73467771c122492459a5a5bb7a7d6db7efded6af
+ARG XTEN2MQTT_SHA256_ARM64=3d133dd9147ff502b1d7dcd4410b73224fa252f54deb07f1e7b8142b23bb9466
 
 # Home Assistant builds this on the user's computer, so the processor type here is the user's
 RUN set -e; \
