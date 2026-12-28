@@ -126,6 +126,26 @@ them with the package (`dpkg -i` alone does not install dependencies):
 sudo apt install ./xten2mqtt-<version>-<arch>-<distro>.deb
 ```
 
+**Debian 11 only:** Debian no longer supports version 11, and its servers no longer have some of the
+libraries. If `apt` stops with "404 Not Found", use Debian's archive instead, then repeat the
+install command:
+
+```bash
+sudo mv /etc/apt/sources.list /etc/apt/sources.list.bak
+A=http://snapshot.debian.org/archive
+D=20260824T000000Z
+sudo tee /etc/apt/sources.list <<END
+deb [check-valid-until=no] $A/debian/$D bullseye main
+deb [check-valid-until=no] $A/debian/$D bullseye-updates main
+deb [check-valid-until=no] $A/debian-security/$D bullseye-security main
+END
+sudo apt update
+```
+
+The first command keeps a copy of your list of servers. It replaces the whole list, so copy any other
+lines you need from that copy. The archive gets no more security updates: use Debian 12 or 13 for a new
+system.
+
 A detailed, step-by-step **[installation guide (PDF)](docs/InstallationGuide.pdf)** is in `docs/`, and a copy is included in every package: it is installed in `/usr/local/xten2mqtt/docs/`, and is in the `docs` folder of the `.tar.gz` release. It covers preparing Home Assistant and MQTT, installation, configuration, the telnet console, controllers, devices and entities, and the Home Assistant device pages.
 
 ## Configuration

@@ -20,7 +20,7 @@ usb: true
 map:
   - type: app_config
     read_only: false
-# Use the computer's network directly, so that the telnet interface (port 3015) needs no entry under "ports":
+# Use the computer's network directly, so that the telnet interface (port 3061) needs no entry under "ports":
 # Home Assistant would show that as a Network card.  The option "telnet_interface" turns the interface on and off.
 host_network: true
 # The Telnet Interface page, shown inside Home Assistant (port 0: Home Assistant chooses a free port)

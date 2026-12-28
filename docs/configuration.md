@@ -40,7 +40,7 @@ Log destinations and verbosity. Levels, least to most verbose: `none`, `error`,
 
 ### `[telnetServer]`
 The built-in management console (see [identify & find](#discovering-hardware-identify--find)).
-Key settings are `address` (interface to listen on), `port` (default **3015**;
+Key settings are `address` (interface to listen on), `port` (default **3061**;
 `0` picks a random port) and `ansiCodes` (colour output on/off).
 
 ### `[mqtt]` / Home Assistant
@@ -205,7 +205,7 @@ cp /etc/xten2mqtt/samples/appliance.device.conf /etc/xten2mqtt/porch_light.devic
 
 ## Discovering hardware: identify & find
 
-The built-in **telnet console** (`telnet <host> 3015`) includes two interactive
+The built-in **telnet console** (`telnet <host> 3061`) includes two interactive
 helpers that walk you through setting up a device while you watch it. Both need a
 two-way powerline controller (CM11A, CM15A or LynX‑10).
 

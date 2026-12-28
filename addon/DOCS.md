@@ -132,7 +132,7 @@ To connect, use either of these:
 - On the app's **Info** tab, choose **Open Web UI**. Your browser starts the telnet program
   of your computer. The computer must have a program that opens `telnet://` links; Windows has none until you
   set one up.
-- In a terminal window on your computer, type `telnet <your Home Assistant address> 3015`.
+- In a terminal window on your computer, type `telnet <your Home Assistant address> 3061`.
 
 ![Open Web UI on the app's Info tab](https://raw.githubusercontent.com/Telium-io/xten2mqtt/main/docs/images/app_info.png)
 

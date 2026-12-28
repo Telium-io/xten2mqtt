@@ -62,7 +62,7 @@ set_key "${new}" logging useUtc "$(bashio::config logging.utc)"
 set_key "${new}" logging useIso "$(bashio::config logging.iso)"
 set_key "${new}" logging debugSources "${debug_sources:-all}"
 set_key "${new}" telnetServer address "${telnet_address}"
-set_key "${new}" telnetServer port 3015
+set_key "${new}" telnetServer port 3061
 set_key "${new}" telnetServer ansiCodes "$(bashio::config telnet_interface.colors)"
 set_key "${new}" mqtt host "$(quoted "${host}")"
 set_key "${new}" mqtt port "${port:-1883}"

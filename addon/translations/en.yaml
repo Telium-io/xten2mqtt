@@ -30,7 +30,7 @@ configuration:
         description: For example 2026-12-17T14:16:06Z, or Thu Dec 17 14:16:06 2026 when off.
   telnet_interface:
     name: Telnet interface
-    description: Management console of XTen2MQTT, on port 3015.
+    description: Management console of XTen2MQTT, on port 3061.
     fields:
       enabled:
         name: Enable telnet

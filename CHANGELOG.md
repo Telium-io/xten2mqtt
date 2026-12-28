@@ -3,6 +3,15 @@
 All notable changes to XTen2MQTT are documented here.  This file is generated
 from the canonical changelog during the release process.
 
+## [1.7.0] - 2026-12-28
+- ** ATTENTION ** The telnet interface is now on port 3061 (was 3015), also in the Home Assistant app: each Telium product has its own range of ports (XTen2MQTT: 3060-3069). A .conf file that sets the port keeps it; change firewall rules and bookmarks that use 3015
+- ** ATTENTION ** Exit codes follow the layout shared by all Telium products: telnet interface start failure 21 (was 128), bridge 88 (was 129), MQTT client 89 (was 131); a command line error is 1, --help and --version end with 0
+- ** ATTENTION ** devices.state (what XTen2MQTT remembers about each device across restarts) is now a standard settings file (format=2). An older file is reported in the log and replaced, so the device states start empty once
+- The MQTT user name and password can be kept in the keychain (value @NAME), managed with the keychain commands of the telnet interface
+- Names of settings and sections ignore upper and lower case in xten2mqtt.conf and the controller and device files
+- Event numbers in the log changed: each Telium product and library has its own range
+- Installation guide: what to do with your files after an upgrade, and the new exit codes
+
 ## [1.6.0] - 2026-12-19
 - LynX-10: questions asked at connect are sent once, and no longer log "Packet not found in transmit list"
 - LynX-10: a late reply no longer risks stopping the program
