@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1
+
+- The update check asks Telium's new service, which knows XTen2MQTT's versions: the log no longer says "latest version 0.0.0"
+
 ## 1.7.0
 
 - ** ATTENTION ** The telnet interface is now on port 3061 (was 3015), also in the Home Assistant app: each Telium product has its own range of ports (XTen2MQTT: 3060-3069). A .conf file that sets the port keeps it; change firewall rules and bookmarks that use 3015
